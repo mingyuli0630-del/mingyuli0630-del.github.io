@@ -143,3 +143,14 @@ body .wrap.nav .brand small{letter-spacing:0}
  header nav .back{white-space:nowrap;padding:6px 10px}
 }
 body main .wrap .heading>p:not(.eyebrow){max-inline-size:38em}
+.page-courses main .tuition-options{display:grid;gap:12px;border-top:0}
+.page-courses main .tuition-option{padding:22px 24px;border:1px solid var(--line);border-radius:16px;gap:20px}
+.page-courses main .tuition-online .tuition-option{border-top:1px solid var(--line)}
+@media(max-width:767px){
+ .page-courses main .tuition-option{padding:18px 16px;gap:12px}
+}
+@media(max-width:360px){
+ .page-courses main .tuition-option{padding:16px 13px;gap:8px}
+ .page-courses main .tuition-amount strong{font-size:19px}
+}
+

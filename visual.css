@@ -153,4 +153,11 @@ body main .wrap .heading>p:not(.eyebrow){max-inline-size:38em}
  .page-courses main .tuition-option{padding:16px 13px;gap:8px}
  .page-courses main .tuition-amount strong{font-size:19px}
 }
+.page-courses main .tuition-box .tuition-options .tuition-option{padding-inline:32px!important}
+@media(max-width:767px){
+ .page-courses main .tuition-box .tuition-options .tuition-option{padding-inline:24px!important}
+}
+@media(max-width:380px){
+ .page-courses main .tuition-box .tuition-options .tuition-option{padding-inline:19px!important}
+}
 

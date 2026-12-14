@@ -66,3 +66,80 @@ body:not(.page-home) main .heading:not(.sticky){background:none;padding-right:0}
 #home .portrait:before{inset:0 -18%}
 .page-about .about-index a{border-right:0}
 }
+
+/* Screen typography and reading widths */
+body{font-family:var(--sans,"Microsoft JhengHei",sans-serif);line-height:1.8}
+body .wrap:has(.nav-right),body[class^="page-"] .wrap{width:100%;max-width:1260px;padding-inline:clamp(18px,4vw,50px)}
+.nav .brand strong{font-size:1.125rem}
+.nav .brand small{font-size:.8125rem;letter-spacing:.04em}
+.nav #siteNav a{font-size:1rem;letter-spacing:0}
+.nav .nav-cta,.nav .menu-toggle{font-size:.9375rem;min-height:44px}
+.nav .menu-toggle{width:44px;flex-basis:44px;font-size:1.25rem}
+main :is(h1,h2,h3){text-wrap:balance;line-height:1.35;overflow-wrap:break-word}
+main p:not(.eyebrow){max-inline-size:40em;text-wrap:pretty}
+main p:not([class]),main :is(.tuition-note,.career-intro,.career-notes li,.about-body p,.resource-body p,.home-work-card p,.course-info p,.science-article p:not(.eyebrow),.home-feature-row span,.home-links span),body .catalog-search input{font-size:1rem;line-height:1.85}
+main :is(.about-body,.home-intro-copy,.science-article,.course-info) p:not([class]),main .career-intro{font-size:clamp(1rem,.94rem + .18vw,1.125rem)}
+main .hero .hero-note{max-inline-size:30em}
+main :is(.eyebrow,.about-kicker,.about-no,.home-links small,.home-feature-row small,.home-work-meta span,.home-work-meta time,.resource-meta span,.resource-tag,.level,.science-article-no,.science-tags span,.course-badge,.course-group small,.pill),body footer :is(.wrap,span,a){font-size:.875rem;line-height:1.6;letter-spacing:.04em}
+main :is(.btn,.text-link,.home-latest-destinations a,.home-work-card a,.resource-link,.catalog-search label,.catalog-count,.resource-count,.career-source-list a,.career-updated,.course-group strong,.tuition-label strong,.contact-link strong),body header .back{font-size:.9375rem;line-height:1.6}
+main :is(.resource-link,.btn,.science-actions a){min-height:44px;display:inline-flex;align-items:center}
+main :is(.tuition-label small,.tuition-amount small,.contact-link small,.career-notes strong,.career-table .sub,.career-stars){font-size:.875rem}
+main .career-table :is(th,td){font-size:.9375rem;line-height:1.7;padding:15px 12px}
+main .career-table{min-width:1040px}
+main .career-table-wrap{max-width:100%;overscroll-behavior-inline:contain}
+main .career-table .money{white-space:normal}
+main .home-work-meta,main .resource-meta,main .resource-actions,main .science-actions{flex-wrap:wrap;gap:10px}
+main .resource-cover .level{background:#fffefa}
+main .contact-link strong,.resume-layer{overflow-wrap:anywhere}
+main .home-intro-heading h2,.page-about main .heading h2{font-size:clamp(2rem,3.1vw,2.75rem)}
+main .heading h2{font-size:clamp(2rem,4vw,3.25rem)}
+main .hero h1{font-size:clamp(3.5rem,7vw,6.5rem);line-height:1.18}
+body .controls :is(label,p,button),body .resource-modal-card :is(small,button:not(.resource-modal-close)){font-size:.9375rem}
+body .resource-modal-card{max-height:88dvh;overflow:auto}
+@media(max-width:1100px){
+ .resume-layer .builder{grid-template-columns:minmax(0,1fr)}
+ .builder .controls{position:static;max-height:none}
+ .builder .resume-paper{padding:clamp(16px,4vw,40px);min-width:0}
+ main .home-feature-row{grid-template-columns:1fr}
+ main .home-links,main .home-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .home-links a,main .home-links a:nth-child(n+4){grid-column:auto}
+ main :is(.home-links,.home-latest-grid)>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:767px){
+ .nav .brand{gap:7px}
+ .nav .brand strong{font-size:1rem}
+ .nav .nav-right,.wrap.nav{gap:6px}
+ .nav .nav-cta{padding-inline:10px;font-size:.875rem}
+ main .home-links,main .home-latest-grid{grid-template-columns:1fr}
+ .resume-layer.open{padding:10px}
+ .resume-paper :is(.r-head,.r-item){grid-template-columns:1fr;gap:6px}
+ .resume-paper .r-contact{text-align:left}
+ main .hero h1{font-size:clamp(2.75rem,11vw,4.25rem)}
+ #home .hero h1{font-size:clamp(3.5rem,15vw,4.5rem)}
+ main .career-details:has(.career-table) .career-table-wrap:before{content:"左右滑動查看完整表格";display:block;position:sticky;left:0;font-size:.875rem;color:var(--sage);padding-block:8px}
+}
+@media(max-width:359px){
+ .nav .nav-cta .arrow{display:none}
+ .entry a{flex:1 0 100%;text-align:center}
+}
+main .teaching-gallery .g label{flex-wrap:wrap;gap:4px 10px;line-height:1.5}
+main .teaching-gallery .g label span{font-size:1rem}
+main .teaching-gallery .g label strong,main .resource-grid .resource-cover .level,main small,main .enrollment-notice small,main .about-index a span,main .row span,.nav .brand small{font-size:.875rem}
+main .career-summary-copy p,main details summary,main .hero .lead:not(#home *),main .course-group p,main .science-intro p{font-size:1rem;line-height:1.8}
+main .home-intro-heading h2{font-size:clamp(1.875rem,2.5vw,2.125rem);text-wrap:pretty}
+main .hero:not(#home *) h1{font-size:clamp(2rem,6vw,4rem)}
+main .hero:not(#home *) .lead{max-width:38em}
+body .wrap.nav .brand small{letter-spacing:0}
+@media(max-width:480px){
+ main .teaching-gallery{grid-template-columns:minmax(0,1fr)}
+ main .teaching-gallery .g{grid-column:1}
+ main .resource-actions a{flex:1 1 auto;justify-content:center}
+}
+.page-career main .career-summary-copy>p:last-child,.page-courses main .course-group details summary,.page-about main .about-grid>.heading.sticky>p:last-child{font-size:1rem;line-height:1.8}
+.page-courses main .course-group details summary{padding-block:12px}
+@media(max-width:460px){
+ header nav:has(.back){height:auto;min-height:64px;gap:8px;flex-wrap:wrap;padding-block:10px}
+ header nav:has(.back) .brand{font-size:1rem}
+ header nav .back{white-space:nowrap;padding:6px 10px}
+}
+body main .wrap .heading>p:not(.eyebrow){max-inline-size:38em}

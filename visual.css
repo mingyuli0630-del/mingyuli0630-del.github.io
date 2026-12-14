@@ -1,0 +1,68 @@
+:root {
+ --paper:#faf9f4;--paper2:#fffefa;--ink:#123a36;--muted:#506560;
+ --sage:#08685e;--sage2:#104c45;--line:#d4dfd9;--soft:#e7f1eb;--warm:#ba853c;
+}
+body{background:var(--paper);color:var(--ink)}
+body header:has(.nav){background:#fffefaef;border-top:0;box-shadow:0 1px 0 var(--line)}
+.nav .brandmark{background:#104c45;color:#fff7df;border:0;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;padding:0;font:italic 30px Georgia}
+.nav .nav-cta,.entry a,.resource-link.primary,.science-actions .science-primary,.btn.primary{border-radius:9px;background:#10594f;color:white;border-color:#10594f}
+.nav nav a.active,.nav nav a:hover,.heading .eyebrow,.hero .hero-identity{color:var(--sage)}
+:focus-visible{outline:3px solid #bd7925;outline-offset:4px}
+#home{overflow:hidden;background:radial-gradient(ellipse at 85% 48%,#dbece4,transparent 56%),#faf9f4}
+#home .hero{min-height:0;padding-block:clamp(55px,7vw,110px);grid-template-columns:1.12fr 1fr;gap:6%}
+.hero h1{font-size:clamp(78px,7.6vw,122px);letter-spacing:.025em;color:#103e38}
+.hero .hero-en{font-size:clamp(21px,2vw,30px);color:#146759;letter-spacing:.16em}
+.hero .hero-note{font-size:16px;line-height:1.95;color:var(--muted);max-width:31em}
+.entry{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.entry a{font-size:15px;font-weight:700;padding:13px 21px;border:1px solid #10594f}
+.entry a+a{color:#10594f;background:transparent}
+.entry a:hover,.nav .nav-cta:hover{color:white;background:#103d36}
+#home .portrait{isolation:isolate;width:84%;max-width:445px;margin:auto;min-height:0;overflow:visible;padding:0;background:none;box-shadow:none;border:0}
+#home .portrait:before{content:"";display:block;position:absolute;inset:-10% -32%;background:url(geometry.svg) center/100% auto no-repeat;z-index:-2}
+#home .portrait:after{content:"";position:absolute;inset:-12px 14px 14px -12px;border:1px solid #b7833b;border-radius:50% 50% 6% 6% / 45% 45% 5% 5%;z-index:-1}
+#home .photo{height:auto;aspect-ratio: .94;overflow:hidden;border-radius:50% 50% 6% 6% / 45% 45% 5% 5%;box-shadow:0 24px 48px #104c451c;background:#e1eee7}
+#home .photo img{mix-blend-mode:multiply}
+#home .photo:before,#home .photo:after{display:none}
+.home-intro{background:#fffefa}
+.home-links a,.home-work-card,.about-chapter,.course-group,.tuition-option,.career-details,.science-list .science-article,.resource-grid .resource-card{background:#fffefa;border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 26px #123a3607}
+.home-links a:hover,.home-work-card:hover,.resource-grid .resource-card:hover{border-color:#579085;box-shadow:0 10px 28px #133b3610}
+body:not(.page-home) main .heading:not(.sticky){padding-right:26%;background:url(geometry.svg) right center/23% 100% no-repeat}
+.catalog-search input{border-radius:12px;background:white}
+.resource-grid:has(>article:only-child){grid-template-columns:1fr}
+.resource-grid .resource-cover[data-symbol="△"]{background:#dfefe6 url(geometry.svg) center/auto 94% no-repeat}
+.resource-cover[data-symbol="△"] .symbol{visibility:hidden}
+.science-list .science-article{padding:clamp(22px,3vw,42px)}
+.science-article-no,.resource-tag,.science-tags span{color:#10594f}
+@media(min-width:801px){
+.resource-grid>article:only-child{display:grid;grid-template-columns:36% 1fr}
+.resource-grid>article:only-child .resource-cover{height:100%}
+.resource-grid>article:only-child .resource-body{padding:34px}
+}
+@media(max-width:900px){
+#home .hero{grid-template-columns:1fr;gap:48px;padding-block:45px}
+#home .portrait{max-width:345px}
+.hero h1{font-size:clamp(55px,16vw,85px)}
+.hero .hero-en{font-size:20px}
+.nav .brandmark{width:32px;height:32px;font-size:22px}
+.entry{gap:8px;margin-top:22px}
+.entry a{font-size:14px;padding:12px}
+body:not(.page-home) main .heading:not(.sticky){background:none;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+#home .portrait:before{border:0;inset:-4% -26%;opacity:.75}
+#home .photo{background:#fffdf7}
+#home .portrait:after{background:none}
+.about-story .about-chapter,.career-compact .career-details{padding:clamp(18px,3vw,44px)}
+.career-table thead th{background:#e1eee8;color:#103e38}
+.career-table tbody tr:hover td{background:#eff7f3}
+.page-career .career-table-wrap{overflow-x:auto}
+.page-about .about-index a{border-color:var(--line)}
+@media(min-width:1000px){
+.home-explore .home-links{grid-template-columns:repeat(6,1fr)}
+.home-explore .home-links a{grid-column:span 2}
+.home-explore .home-links a:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:600px){
+#home .portrait:before{inset:0 -18%}
+.page-about .about-index a{border-right:0}
+}

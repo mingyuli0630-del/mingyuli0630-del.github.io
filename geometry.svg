@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#176459" opacity=".24"/></pattern></defs>
+<rect width="500" height="320" fill="url(#dots)"/>
+<g stroke="#267567" stroke-width="1.6">
+<circle cx="250" cy="160" r="134" opacity=".55"/>
+<path d="M135 229 267 27 370 220Z" fill="#379e87" fill-opacity=".09"/>
+<path d="M267 27 272 224M135 229 319 123M370 220 201 128" stroke-dasharray="6 5"/>
+<path d="M250 225v-20h21"/>
+<path d="M60 232 445 217" stroke="#d4913a"/>
+</g>
+<g fill="#c47c25"><circle cx="135" cy="229" r="5"/><circle cx="267" cy="27" r="5"/><circle cx="370" cy="220" r="5"/></g>
+<g font-family="Georgia" font-style="italic" font-size="20" fill="#164e46"><text x="284" y="30">A</text><text x="113" y="249">B</text><text x="381" y="242">C</text></g>
+</svg>

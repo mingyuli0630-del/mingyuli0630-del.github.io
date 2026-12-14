@@ -38,12 +38,12 @@ window.siteContent = {
     {
       id: "HSR",
       number: "002",
-      title: "高鐵座椅的數學",
-      category: "生活數學 · 高鐵 · 數論",
+      title: "硬幣問題，如何讓高鐵上的朋友坐得更近？",
+      category: "生活中的數論 · 幣值問題 · 高鐵座位",
       date: "2026.11",
-      description: "高鐵座椅安排與數論的關係。",
-      tags: ["數學科普", "數論"],
-      pdf: "articles/HSR_friends_article.pdf"
+      description: "從 3 元與 5 元硬幣的組合，認識 Frobenius 幣值問題與非負整數解；再將相同的數學想法應用到高鐵 2＋3 座位分組，理解數學模型的原理與現實限制。",
+      tags: ["數學科普", "數論", "Frobenius 幣值問題", "高鐵", "整數組合"],
+      pdf: "articles/HSR_coin_first_article.pdf"
     }
     // 新文章請加在這裡；前一筆的結尾需要逗號。
   ]

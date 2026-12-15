@@ -13,7 +13,7 @@ window.siteContent = {
       title: "三角形面積與面積比",
       level: "國三科學班",
       categories: ["junior", "advanced"],
-      type: "幾何專題講義",
+      type: "講義",
       topic: "幾何",
       pages: 18,
       symbol: "△",
@@ -23,6 +23,347 @@ window.siteContent = {
       page: "resources/triangle-area/",
       pdf: "resources/triangle-area/triangle-area-student.pdf",
       solution: ""
+    },
+    {
+      "id": "quadratic-equations",
+      "title": "一元二次方程式",
+      "level": "國二",
+      "type": "講義",
+      "topic": "代數",
+      "pages": 36,
+      "date": "2026.12",
+      "description": "從面積圖理解配方法，練習因式分解、公式解和應用問題。",
+      "tags": [
+        "配方法",
+        "公式解",
+        "因式分解"
+      ],
+      "pdf": "resources/handouts/quadratic-equations.pdf"
+    },
+    {
+      "id": "pythagoras-cosine",
+      "title": "從畢氏定理到餘弦定理",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 13,
+      "date": "2026.12",
+      "description": "從直角三角形的邊長關係出發，推導餘弦定理並練習三角比。",
+      "tags": [
+        "畢氏定理",
+        "餘弦定理",
+        "三角比"
+      ],
+      "pdf": "resources/handouts/pythagoras-cosine.pdf"
+    },
+    {
+      "id": "triangle-metrics",
+      "title": "畢氏定理與三角形度量",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 34,
+      "date": "2026.12",
+      "description": "練習作高、求邊長、面積與分線長，再把平面幾何的方法用到立體圖形。",
+      "tags": [
+        "三角形",
+        "面積",
+        "空間幾何"
+      ],
+      "pdf": "resources/handouts/triangle-metrics.pdf"
+    },
+    {
+      "id": "counting",
+      "title": "基本計數原理",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "計數",
+      "pages": 17,
+      "date": "2026.12",
+      "description": "練習分類與分步計數，處理帶有限制條件的排列與整數問題。",
+      "tags": [
+        "加法原理",
+        "乘法原理",
+        "排列"
+      ],
+      "pdf": "resources/handouts/counting.pdf"
+    },
+    {
+      "id": "coordinate-geometry",
+      "title": "直線方程式與坐標解幾何",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 26,
+      "date": "2026.12",
+      "description": "選擇坐標軸，利用斜率與直線方程式，把圖形條件轉成代數關係。",
+      "tags": [
+        "坐標",
+        "座標",
+        "斜率"
+      ],
+      "pdf": "resources/handouts/coordinate-geometry.pdf"
+    },
+    {
+      "id": "quadratic-functions",
+      "title": "二次函數",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "函數",
+      "pages": 41,
+      "date": "2026.12",
+      "description": "從函數的定義與圖形開始，探索對稱軸、判別式與值域。",
+      "tags": [
+        "拋物線",
+        "判別式",
+        "最值"
+      ],
+      "pdf": "resources/handouts/quadratic-functions.pdf"
+    },
+    {
+      "id": "exponents",
+      "title": "從指數到不等式",
+      "level": "高中",
+      "type": "講義",
+      "topic": "代數",
+      "pages": 22,
+      "date": "2026.12",
+      "description": "從實數指數進入算幾不等式、最值與建模。學生講義末附自我核對用的答案索引。",
+      "tags": [
+        "根式",
+        "平均數",
+        "最值"
+      ],
+      "pdf": "resources/handouts/exponents.pdf"
+    },
+    {
+      "id": "bayes",
+      "title": "檢測陽性，真的等於確診嗎？",
+      "level": "高中",
+      "type": "學習單",
+      "topic": "機率",
+      "pages": 7,
+      "date": "2026.12",
+      "description": "從假設情境的人數表格推導貝氏定理，分辨先驗機率與條件機率。",
+      "tags": [
+        "貝氏定理",
+        "條件機率"
+      ],
+      "pdf": "resources/handouts/bayes.pdf"
+    },
+    {
+      "id": "waves",
+      "title": "三角函數疊合與降噪耳機",
+      "level": "高中",
+      "type": "學習單",
+      "topic": "函數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "透過聲波與降噪耳機的四題題組，觀察三角函數圖形如何疊合。",
+      "tags": [
+        "三角函數",
+        "聲波"
+      ],
+      "pdf": "resources/handouts/waves.pdf"
+    },
+    {
+      "id": "space",
+      "title": "空間中的直線與平面",
+      "level": "高中",
+      "type": "學習單",
+      "topic": "幾何",
+      "pages": 1,
+      "date": "2026.12",
+      "description": "以相機三腳架為情境，練習直線參數式與點到平面的距離。",
+      "tags": [
+        "空間向量",
+        "參數式"
+      ],
+      "pdf": "resources/handouts/space.pdf"
+    },
+    {
+      "id": "polynomial-quiz",
+      "title": "乘法公式與多項式運算",
+      "level": "國二",
+      "type": "小考",
+      "topic": "代數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "45 分鐘單元小考，包含多項式運算、面積與除法餘式問題。",
+      "tags": [
+        "乘法公式",
+        "多項式"
+      ],
+      "pdf": "resources/handouts/polynomial-quiz.pdf"
+    },
+    {
+      "id": "roots-quiz",
+      "title": "一元二次方程式求解",
+      "level": "國二",
+      "type": "小考",
+      "topic": "代數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "50 分鐘單元小考，從基本求解練到根與係數的關係。",
+      "tags": [
+        "一元二次方程式",
+        "根與係數"
+      ],
+      "pdf": "resources/handouts/roots-quiz.pdf"
+    },
+    {
+      "id": "factoring-review",
+      "title": "因式分解與解一元二次方程式",
+      "level": "國二",
+      "type": "複習卷",
+      "topic": "代數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "45 分鐘練習卷，包含單選題、方程式求解與生活應用題。",
+      "tags": [
+        "因式分解",
+        "方程式"
+      ],
+      "pdf": "resources/handouts/factoring-review.pdf"
+    },
+    {
+      "id": "grade8-review-a",
+      "title": "國二上學期第一次段考複習卷 A",
+      "level": "國二",
+      "type": "複習卷",
+      "topic": "代數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "練習乘法公式、多項式除法與整數條件推理。",
+      "tags": [
+        "段考",
+        "多項式"
+      ],
+      "pdf": "resources/handouts/grade8-review-a.pdf"
+    },
+    {
+      "id": "cosine-quiz",
+      "title": "從畢氏定理到餘弦定理｜小考",
+      "level": "國三科學班",
+      "type": "小考",
+      "topic": "幾何",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "40 分鐘幾何小考，從邊長計算到中線定理的證明。",
+      "tags": [
+        "畢氏定理",
+        "中線定理"
+      ],
+      "pdf": "resources/handouts/cosine-quiz.pdf"
+    },
+    {
+      "id": "counting-quiz",
+      "title": "計數原理小考",
+      "level": "國三科學班",
+      "type": "小考",
+      "topic": "計數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "40 分鐘練習加法原理、乘法原理、取捨原理與限制排列。",
+      "tags": [
+        "排列",
+        "取捨原理"
+      ],
+      "pdf": "resources/handouts/counting-quiz.pdf"
+    },
+    {
+      "id": "divisors-quiz",
+      "title": "數論中的計數原理",
+      "level": "國三科學班",
+      "type": "小考",
+      "topic": "計數",
+      "pages": 2,
+      "date": "2026.12",
+      "description": "40 分鐘小考，練習正因數、完全平方數與整除條件下的計數。",
+      "tags": [
+        "數論",
+        "因數",
+        "排列"
+      ],
+      "pdf": "resources/handouts/divisors-quiz.pdf"
+    },
+    {
+      "id": "cosine-review",
+      "title": "第二次複習考｜餘弦定理與計數原理",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 3,
+      "date": "2026.12",
+      "description": "70 分鐘版，含 3 題單選與 6 題選填，依題意自行繪圖。",
+      "tags": [
+        "幾何",
+        "計數"
+      ],
+      "pdf": "resources/handouts/cosine-review.pdf"
+    },
+    {
+      "id": "cosine-mock",
+      "title": "餘弦定理與計數原理｜模擬試題",
+      "level": "國三科學班",
+      "type": "模擬考",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12",
+      "description": "45 分鐘版，與第二次複習考主題相同，適合限時練習。",
+      "tags": [
+        "餘弦定理",
+        "計數"
+      ],
+      "pdf": "resources/handouts/cosine-mock.pdf"
+    },
+    {
+      "id": "review-3",
+      "title": "第三次複習考｜畢氏、計數與直角坐標",
+      "level": "國三科學班",
+      "type": "模擬考",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12",
+      "description": "第一部分試題，45 分鐘。練習幾何、集合與坐標推理。",
+      "tags": [
+        "幾何",
+        "計數",
+        "坐標"
+      ],
+      "pdf": "resources/handouts/review-3.pdf"
+    },
+    {
+      "id": "review-4",
+      "title": "第四次複習考｜綜合應用",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12",
+      "description": "本檔收錄第一部分，包含 3 題單選與 6 題選填。",
+      "tags": [
+        "幾何",
+        "計數",
+        "綜合"
+      ],
+      "pdf": "resources/handouts/review-4.pdf"
+    },
+    {
+      "id": "review-5",
+      "title": "第五次複習考｜代數、數論、計數與幾何",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 5,
+      "date": "2026.12",
+      "description": "綜合試題，原訂 90 分鐘。第六次複習考與本卷題目相同。",
+      "tags": [
+        "第六次複習考",
+        "代數",
+        "數論"
+      ],
+      "pdf": "resources/handouts/review-5.pdf"
     }
     // 新教材請加在這裡；前一筆的結尾需要逗號。
   ],

@@ -6,13 +6,13 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>公開教材｜李明諭</title>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<meta content="整理數學講義、題目與教學資源，持續累積可公開使用的數學教材。" name="description"/>
+<meta content="李明諭自編國中與高中數學講義、科學班專題、學習單、小考及模擬試題。可依年級和主題篩選、閱讀與下載學生版 PDF。" name="description"/>
 <link href="https://mingyuli0630-del.github.io/resources.html" rel="canonical"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="website" property="og:type"/>
 <meta content="李明諭｜數學 × 教育 × 教學" property="og:site_name"/>
 <meta content="公開教材｜李明諭" property="og:title"/>
-<meta content="整理數學講義、題目與教學資源，持續累積可公開使用的數學教材。" property="og:description"/>
+<meta content="李明諭自編國中與高中數學講義、科學班專題、學習單、小考及模擬試題。可依年級和主題篩選、閱讀與下載學生版 PDF。" property="og:description"/>
 <meta content="https://mingyuli0630-del.github.io/resources.html" property="og:url"/>
 <meta content="https://mingyuli0630-del.github.io/og-cover-v46.png" property="og:image"/>
 <meta content="https://mingyuli0630-del.github.io/og-cover-v46.png" property="og:image:secure_url"/>
@@ -22,7 +22,7 @@
 <meta content="李明諭｜數學 × 教育 × 教學" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="公開教材｜李明諭" name="twitter:title"/>
-<meta content="整理數學講義、題目與教學資源，持續累積可公開使用的數學教材。" name="twitter:description"/>
+<meta content="李明諭自編國中與高中數學講義、科學班專題、學習單、小考及模擬試題。可依年級和主題篩選、閱讀與下載學生版 PDF。" name="twitter:description"/>
 <meta content="https://mingyuli0630-del.github.io/og-cover-v46.png" name="twitter:image"/>
 
 
@@ -907,6 +907,32 @@ html,body{max-width:100%;overflow-x:hidden}
 .catalog-count{font-size:13px;color:var(--muted);margin:0 0 10px}
 .catalog-empty{color:var(--muted);padding:24px 0}
 </style><link rel="stylesheet" media="screen" href="visual.css?v=learning-2">
+<style>
+#resourceGrid .resource-card { overflow: hidden; min-width: 0; }
+#resourceGrid .resource-cover { background-color: #eaf3ed; }
+#resourceGrid .resource-cover:not([data-symbol="△"]) {
+  background: linear-gradient(112deg,#e4f0e9,#f5f6ec);
+}
+#resourceGrid .resource-cover .symbol { color: #367568; font-size: 2.6rem; line-height: 1.2; top: 14px; }
+#resourceGrid .resource-cover .level { top: 20px; left: 18px; padding: 4px 12px; }
+#resourceGrid .resource-card:not(:only-child) .resource-cover { height: 76px; }
+#resourceGrid .resource-card:not(:only-child) .resource-cover[data-symbol="△"] {
+  background-position: right center;
+  background-size: auto 110%;
+}
+#resourceGrid .resource-body { padding: 22px; }
+#resourceGrid .resource-body h3 { margin: 12px 0; font-size: 1.4rem; line-height: 1.45; }
+#resourceGrid .resource-meta { font-size: .9rem; }
+#resourceGrid .resource-actions a { padding-inline: 14px; }
+#resourceGrid article { scroll-margin-top: 100px; }
+@media(max-width: 800px) {
+  #resourceGrid .resource-card:only-child .resource-cover { height: 100px; background-position: right center; }
+}
+@media(max-width: 360px) {
+  #resourceGrid .resource-body { padding: 16px; }
+  #resourceGrid .resource-cover .symbol { font-size: 2rem; top: 18px; }
+}
+</style>
 </head>
 <body class="page-resources">
 <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -926,7 +952,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="heading">
 <p class="eyebrow">PUBLIC RESOURCES</p>
 <h2>公開教材</h2>
-<p>這裡收錄教學講義與練習資源；如果想閱讀生活中的數學故事，也可以前往「文章專區」。</p>
+<p>依年級、主題或教材類型找講義、學習單和自編試卷。可直接閱讀，也能下載 PDF 列印。</p>
 </div>
 <p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">閱讀數學科普與教育文章 →</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
 <label>適用年級<select data-field="level"><option value="">全部年級</option></select></label>
@@ -1085,7 +1111,7 @@ document.getElementById("resumeLayer")?.addEventListener("click",e=>{
 });
 
 (()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('siteNav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}));})();
-</script><script src="content.js?v=articles3"></script>
-<script src="catalog.js?v=articles3"></script>
+</script><script src="content.js?v=students1"></script>
+<script src="catalog.js?v=students1"></script>
 </body>
 </html>

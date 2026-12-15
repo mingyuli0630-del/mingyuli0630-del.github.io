@@ -44,12 +44,36 @@
         return inCategory && (!q || haystack.includes(q));
       });
       materialGrid.innerHTML = items.map(item => {
-        const page = safeLink(item.page), pdf = safeLink(item.pdf), solution = safeLink(item.solution);
-        const primary = page || pdf;
-        return `<article class="resource-card"><div class="resource-cover" data-symbol="${esc(item.symbol)}"><span class="level">${esc(item.level)}</span><span class="symbol">${esc(item.symbol || "∑")}</span></div><div class="resource-body"><div class="resource-meta"><span>${esc(item.type)}${item.pages ? " · " + esc(item.pages) + " 頁" : ""}</span><span>${esc(item.date)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="resource-tags">${(item.tags || []).map(t => `<span class="resource-tag">${esc(t)}</span>`).join("")}</div><div class="resource-actions">${primary ? `<a class="resource-link primary" href="${primary}" ${page ? "" : 'target="_blank" rel="noopener"'}>${page ? "查看教材" : "閱讀教材"}</a>` : ""}${pdf ? `<a class="resource-link" href="${pdf}" target="_blank" rel="noopener">學生版 PDF ↗</a>` : ""}${solution ? `<a class="resource-link" href="${solution}" target="_blank" rel="noopener">詳解版 ↗</a>` : ""}</div></div></article>`;
+        const page = safeLink(item.page);
+        const pdf = safeLink(item.pdf);
+        const symbols = { 幾何: "△", 代數: "x²", 函數: "ƒ(x)", 計數: "n!", 綜合: "∑", 機率: "P(A)" };
+        const tags = (item.tags || []).map(tag => `<span class="resource-tag">${esc(tag)}</span>`).join("");
+        const read = page
+          ? `<a class="resource-link primary" href="${page}">查看教材</a>`
+          : pdf ? `<a class="resource-link primary" href="${pdf}" target="_blank" rel="noopener">線上閱讀 ↗</a>` : "";
+        return `
+          <article class="resource-card" id="material-${esc(item.id)}">
+            <div class="resource-cover" data-symbol="${esc(item.symbol)}">
+              <span class="level">${esc(item.level)} · ${esc(item.topic)}</span>
+              <span class="symbol" aria-hidden="true">${esc(item.symbol || symbols[item.topic] || "∑")}</span>
+            </div>
+            <div class="resource-body">
+              <div class="resource-meta">
+                <span>${esc(item.type)}${item.pages ? " · " + esc(item.pages) + " 頁" : ""}</span>
+                <span>${esc(item.date)}</span>
+              </div>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.description)}</p>
+              <div class="resource-tags">${tags}</div>
+              <div class="resource-actions">
+                ${read}
+                ${pdf ? `<a class="resource-link" href="${pdf}" download>下載 PDF ↓</a>` : ""}
+              </div>
+            </div>
+          </article>`;
       }).join("") || '<p class="catalog-empty">目前沒有符合條件的教材，請試試其他關鍵字。</p>';
       const count = document.getElementById("resourceCount");
-      if (count) count.textContent = `目前顯示 ${items.length} 份教材`;
+      if (count) count.textContent = `顯示 ${items.length} 份，共 ${content.materials.length} 份教材`;
     };
     search?.addEventListener("input", render);
     filters.forEach(select => select.addEventListener("change", render));

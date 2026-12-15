@@ -18,7 +18,7 @@
     };
     const entries = [
       ...(content.materials || []).map((item, order) => ({...item, kind: "教材", order, href: item.page || item.pdf, action: "查看教材"})),
-      ...(content.articles || []).map((item, order) => ({...item, kind: "科普文章", order, href: item.pdf, action: "閱讀文章"}))
+      ...(content.articles || []).map((item, order) => ({...item, kind: item.kind || "數學科普", order, href: item.page || item.pdf, action: "閱讀文章"}))
     ].filter(item => safeLink(item.href));
     entries.sort((a, b) => dateKey(b.date) - dateKey(a.date) || a.kind.localeCompare(b.kind, "zh-Hant") || a.order - b.order);
     latestGrid.innerHTML = entries.slice(0, 3).map(item => `
@@ -65,23 +65,69 @@
   if (articleList) {
     const search = document.getElementById("scienceSearch");
     const contents = document.getElementById("scienceContents");
-    const render = () => {
-      const q = (search?.value || "").trim().toLocaleLowerCase();
-      const items = (content.articles || []).filter(item => [item.title,item.category,item.description,...(item.tags || [])].join(" ").toLocaleLowerCase().includes(q));
+    const types = [...document.querySelectorAll(".article-types button")];
+    let kind = "";
+    const articles = content.articles || [];
+
+    function renderArticle(item, index, visible) {
+      const page = safeLink(item.page);
+      const pdf = safeLink(item.pdf);
+      const link = page || pdf;
+      const guide = item.guide?.length ? `
+        <details class="reading-guide">
+          <summary>閱讀前，先想一想</summary>
+          <ol>${item.guide.map(point => `<li>${esc(point)}</li>`).join("")}</ol>
+        </details>` : "";
+      const related = visible.find(other =>
+        other.id !== item.id && (other.kind || "數學科普") === (item.kind || "數學科普")
+      );
+      const actions = link ? `
+        <a class="science-primary" href="${link}" ${page ? "" : 'target="_blank" rel="noopener"'}>
+          閱讀完整文章 ${page ? "→" : "↗"}
+        </a>
+        ${pdf ? `<a href="${pdf}" download>下載 PDF ↓</a>` : ""}` : "<span>文章即將公開</span>";
+      return `
+        <article class="science-article" id="read-${esc(item.id)}" tabindex="-1">
+          <div class="science-article-no">文章 ${esc(item.number || String(articles.indexOf(item) + 1).padStart(3, "0"))} <span>${esc(item.date)}</span></div>
+          <div>
+            <p class="eyebrow">${esc(item.category)}</p>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.description)}</p>
+            <div class="science-tags">${(item.tags || []).map(tag => `<span>${esc(tag)}</span>`).join("")}</div>
+            ${guide}
+            <div class="science-actions">${actions}</div>
+            <div class="reading-links">
+              <a href="#scienceContents">回到文章目錄</a>
+              ${related ? `<a href="#read-${esc(related.id)}">延伸閱讀：${esc(related.title)}</a>` : ""}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const query = search.value.trim().toLocaleLowerCase();
+      const items = articles.filter(item => {
+        const type = item.kind || "數學科普";
+        const fields = [type, item.title, item.category, item.description, ...(item.tags || [])];
+        return (!kind || type === kind) && fields.join(" ").toLocaleLowerCase().includes(query);
+      });
       contents.innerHTML = items.map(item =>
         `<li><a href="#read-${esc(item.id)}">${esc(item.title)}</a></li>`
       ).join("");
       contents.parentElement.hidden = !items.length;
-      articleList.innerHTML = items.map((item, i) => {
-        const pdf = safeLink(item.pdf);
-        const other = items.find(article => article.id !== item.id);
-        const guide = item.guide?.length ? `<details class="reading-guide"><summary>閱讀前，先想一想</summary><ol>${item.guide.map(point => `<li>${esc(point)}</li>`).join("")}</ol></details>` : "";
-        return `<article class="science-article" id="read-${esc(item.id)}" tabindex="-1"><div class="science-article-no">ARTICLE ${esc(item.number || String(i+1).padStart(3,"0"))} <span>${esc(item.date)}</span></div><div><p class="eyebrow">${esc(item.category)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="science-tags">${(item.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>${guide}<div class="science-actions">${pdf ? `<a class="science-primary" href="${pdf}" rel="noopener" target="_blank">閱讀完整文章 ↗</a><a href="${pdf}" download>下載 PDF ↓</a>` : '<span>文章即將公開</span>'}</div><div class="reading-links"><a href="#scienceContents">回到文章目錄</a>${other ? `<a href="#read-${esc(other.id)}">延伸閱讀：${esc(other.title)}</a>` : ""}</div></div></article>`;
-      }).join("") || '<p class="catalog-empty">目前沒有符合條件的文章。</p>';
-      const count = document.getElementById("scienceCount");
-      if (count) count.textContent = `目前顯示 ${items.length} 篇，共 ${content.articles.length} 篇`;
-    };
-    search?.addEventListener("input", render);
+      articleList.innerHTML = items.map(renderArticle).join("") ||
+        '<p class="catalog-empty">找不到符合的文章，請更換關鍵字或分類。</p>';
+      document.getElementById("scienceCount").textContent = `目前顯示 ${items.length} 篇，共 ${articles.length} 篇`;
+    }
+
+    function selectKind(button) {
+      kind = button.dataset.kind;
+      types.forEach(type => type.setAttribute("aria-pressed", String(type === button)));
+      render();
+    }
+
+    types.forEach(button => button.addEventListener("click", () => selectKind(button)));
+    search.addEventListener("input", render);
     render();
   }
 })();

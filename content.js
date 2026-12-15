@@ -54,6 +54,18 @@ window.siteContent = {
       description: "從 3 元與 5 元硬幣的組合，認識 Frobenius 幣值問題與非負整數解；再將相同的數學想法應用到高鐵 2＋3 座位分組，理解數學模型的原理與現實限制。",
       tags: ["數學科普", "數論", "Frobenius 幣值問題", "高鐵", "整數組合"],
       pdf: "articles/HSR_coin_first_article.pdf"
+    },
+    {
+      id: "career",
+      number: "003",
+      kind: "教育職涯",
+      title: "數學教師職涯參考：七種教學工作的收入、時間與入職門檻",
+      category: "教育職涯 · 數學教師",
+      date: "2026.12",
+      description: "學校兼課每週 16 節，家教每週 16 小時，兩份工作該怎麼比？從公私立學校、補習班到家教，比較七種數學教學工作的待遇試算、聘任條件與日常負擔。",
+      tags: ["教師職涯", "薪資", "正式教師", "代理教師", "兼課", "補習班", "家教"],
+      page: "career.html",
+      pdf: "articles/math-teaching-careers.pdf"
     }
     // 新文章請加在這裡；前一筆的結尾需要逗號。
   ]

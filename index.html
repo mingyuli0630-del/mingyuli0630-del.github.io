@@ -946,7 +946,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="wrap nav">
 <a class="brand" href="index.html"><span class="brandmark">M</span><span><strong>李明諭</strong><small>數學 × 教育 × 教學</small></span></a>
 <div class="nav-right">
-<nav id="siteNav"><a class="active" href="index.html">首頁</a><a href="about.html">關於我</a><a href="resources.html">公開教材</a><a href="science.html">數學科普</a><a href="career.html">教師職涯參考</a></nav>
+<nav id="siteNav"><a class="active" href="index.html">首頁</a><a href="about.html">關於我</a><a href="resources.html">公開教材</a><a href="science.html">文章專區</a></nav>
 <a class="nav-cta" href="courses.html">課程與收費 <span class="arrow">↗</span></a>
 <button aria-controls="siteNav" aria-expanded="false" aria-label="開啟選單" class="menu-toggle" type="button">☰</button>
 </div>
@@ -961,7 +961,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <p class="hero-en">數學 × 教育 × 教學</p>
 <p class="lead">用數學，陪學生走好每一步學習路。</p>
 <p class="hero-note">從理解概念、整理脈絡，到因應不同學習目標準備考試；我希望學生不只得到答案，也能真正理解自己正在做什麼。</p>
-<div class="entry"><a href="resources.html">探索公開教材　→</a><a href="science.html">閱讀數學科普　↗</a></div>
+<div class="entry"><a href="resources.html">探索公開教材　→</a><a href="science.html">瀏覽文章專區　↗</a></div>
 
 
 </div>
@@ -1001,7 +1001,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="home-links">
 <a href="about.html"><small>01 · ABOUT</small><strong>關於我</strong><span>成長、教學觀、教學方法與經歷</span><b>→</b></a>
 <a href="resources.html"><small>02 · RESOURCES</small><strong>公開教材</strong><span>講義、試題與教學素材</span><b>→</b></a>
-<a href="science.html"><small>03 · SCIENCE</small><strong>數學科普</strong><span>從日常問題走進數學</span><b>→</b></a>
+<a href="science.html"><small>03 · ARTICLES</small><strong>文章專區</strong><span>數學科普與教育職涯</span><b>→</b></a>
 <a href="career.html"><small>04 · CAREER</small><strong>教師職涯參考</strong><span>認識教師的職涯選擇</span><b>→</b></a>
 <a href="courses.html"><small>05 · COURSES</small><strong>課程資訊</strong><span>授課內容、方式與收費說明</span><b>→</b></a>
 </div>
@@ -1045,8 +1045,8 @@ html,body{max-width:100%;overflow-x:hidden}
 <section class="home-latest border-top" id="latest-works" aria-labelledby="latest-works-title">
 <div class="wrap">
   <div class="home-latest-head">
-    <div><p class="eyebrow">LATEST WORKS</p><h2 id="latest-works-title">最新公開作品</h2><p>數學講義與科普文章，持續整理、公開與更新。</p></div>
-    <div class="home-latest-destinations"><a href="resources.html">瀏覽公開教材 →</a><a href="science.html">閱讀數學科普 →</a></div>
+    <div><p class="eyebrow">LATEST WORKS</p><h2 id="latest-works-title">最新公開作品</h2><p>數學講義、科普文章與教師職涯文章。</p></div>
+    <div class="home-latest-destinations"><a href="resources.html">瀏覽公開教材 →</a><a href="science.html">瀏覽文章專區 →</a></div>
   </div>
   <div class="home-latest-grid" id="latestWorksGrid" aria-live="polite"><p class="home-latest-empty">正在載入公開作品…</p></div>
 </div>
@@ -1218,8 +1218,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 (()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('siteNav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}));})();
-</script><script src="content.js" defer></script>
-<script src="catalog.js" defer></script>
+</script><script src="content.js?v=articles3" defer></script>
+<script src="catalog.js?v=articles3" defer></script>
 <dialog id="photoViewer" aria-labelledby="photoTitle">
 <div class="photo-controls"><strong id="photoTitle"></strong><button type="button" data-close>關閉</button></div>
 <img alt=""><div class="photo-controls"><button type="button" data-step="-1">上一張</button><span aria-live="polite" id="photoNumber"></span><button type="button" data-step="1">下一張</button></div>

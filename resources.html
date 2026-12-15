@@ -914,7 +914,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="wrap nav">
 <a class="brand" href="index.html"><span class="brandmark">M</span><span><strong>李明諭</strong><small>數學 × 教育 × 教學</small></span></a>
 <div class="nav-right">
-<nav id="siteNav"><a href="index.html">首頁</a><a href="about.html">關於我</a><a class="active" href="resources.html">公開教材</a><a href="science.html">數學科普</a><a href="career.html">教師職涯參考</a></nav>
+<nav id="siteNav"><a href="index.html">首頁</a><a href="about.html">關於我</a><a class="active" href="resources.html">公開教材</a><a href="science.html">文章專區</a></nav>
 <a class="nav-cta" href="courses.html">課程與收費 <span class="arrow">↗</span></a>
 <button aria-controls="siteNav" aria-expanded="false" aria-label="開啟選單" class="menu-toggle" type="button">☰</button>
 </div>
@@ -926,9 +926,9 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="heading">
 <p class="eyebrow">PUBLIC RESOURCES</p>
 <h2>公開教材</h2>
-<p>這裡收錄教學講義與練習資源；如果想閱讀生活中的數學故事，也可以前往獨立的「數學科普」專區。</p>
+<p>這裡收錄教學講義與練習資源；如果想閱讀生活中的數學故事，也可以前往「文章專區」。</p>
 </div>
-<p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">前往數學科普專區 ↗</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
+<p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">閱讀數學科普與教育文章 →</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
 <label>適用年級<select data-field="level"><option value="">全部年級</option></select></label>
 <label>數學主題<select data-field="topic"><option value="">全部主題</option></select></label>
 <label>教材類型<select data-field="type"><option value="">全部類型</option></select></label>
@@ -1085,7 +1085,7 @@ document.getElementById("resumeLayer")?.addEventListener("click",e=>{
 });
 
 (()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('siteNav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}));})();
-</script><script src="content.js"></script>
-<script src="catalog.js"></script>
+</script><script src="content.js?v=articles3"></script>
+<script src="catalog.js?v=articles3"></script>
 </body>
 </html>

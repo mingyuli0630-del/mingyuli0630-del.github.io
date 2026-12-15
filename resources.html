@@ -906,9 +906,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .catalog-search input:focus{outline:2px solid var(--sage)}
 .catalog-count{font-size:13px;color:var(--muted);margin:0 0 10px}
 .catalog-empty{color:var(--muted);padding:24px 0}
-</style><link rel="stylesheet" media="screen" href="visual.css">
+</style><link rel="stylesheet" media="screen" href="visual.css?v=learning-2">
 </head>
 <body class="page-resources">
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header>
 <div class="wrap nav">
 <a class="brand" href="index.html"><span class="brandmark">M</span><span><strong>李明諭</strong><small>數學 × 教育 × 教學</small></span></a>
@@ -919,7 +920,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="border-top" id="resources">
 <div class="wrap">
 <div class="heading">
@@ -927,7 +928,12 @@ html,body{max-width:100%;overflow-x:hidden}
 <h2>公開教材</h2>
 <p>這裡收錄教學講義與練習資源；如果想閱讀生活中的數學故事，也可以前往獨立的「數學科普」專區。</p>
 </div>
-<p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">前往數學科普專區 ↗</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><div class="resource-count" id="resourceCount"></div>
+<p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">前往數學科普專區 ↗</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
+<label>適用年級<select data-field="level"><option value="">全部年級</option></select></label>
+<label>數學主題<select data-field="topic"><option value="">全部主題</option></select></label>
+<label>教材類型<select data-field="type"><option value="">全部類型</option></select></label>
+<button type="button" id="clearMaterials">清除搜尋與篩選</button>
+</fieldset><div role="status" class="resource-count" id="resourceCount"></div>
 <div class="resource-grid" id="resourceGrid"></div>
 </div>
 </section>

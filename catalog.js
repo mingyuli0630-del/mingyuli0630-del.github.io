@@ -31,42 +31,55 @@
   const materialGrid = document.getElementById("resourceGrid");
   if (materialGrid) {
     const search = document.getElementById("resourceSearch");
-    const filterButtons = [...document.querySelectorAll("#resourceFilters .filter-btn")];
-    let active = "all";
+    const filters = [...document.querySelectorAll(".material-filters select")];
+    for (const select of filters) {
+      const values = (content.materials || []).map(item => item[select.dataset.field]).filter(Boolean);
+      for (const value of new Set(values)) select.add(new Option(value, value));
+    }
     const render = () => {
       const q = (search?.value || "").trim().toLocaleLowerCase();
       const items = (content.materials || []).filter(item => {
-        const inCategory = active === "all" || (item.categories || []).includes(active);
-        const haystack = [item.title, item.level, item.type, item.description, ...(item.tags || [])].join(" ").toLocaleLowerCase();
+        const inCategory = filters.every(select => !select.value || item[select.dataset.field] === select.value);
+        const haystack = [item.title, item.level, item.type, item.topic, item.description, ...(item.tags || [])].join(" ").toLocaleLowerCase();
         return inCategory && (!q || haystack.includes(q));
       });
       materialGrid.innerHTML = items.map(item => {
         const page = safeLink(item.page), pdf = safeLink(item.pdf), solution = safeLink(item.solution);
         const primary = page || pdf;
-        return `<article class="resource-card"><div class="resource-cover" data-symbol="${esc(item.symbol)}"><span class="level">${esc(item.level)}</span><span class="symbol">${esc(item.symbol || "∑")}</span></div><div class="resource-body"><div class="resource-meta"><span>${esc(item.type)}</span><span>${esc(item.date)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="resource-tags">${(item.tags || []).map(t => `<span class="resource-tag">${esc(t)}</span>`).join("")}</div><div class="resource-actions">${primary ? `<a class="resource-link primary" href="${primary}" ${page ? "" : 'target="_blank" rel="noopener"'}>${page ? "查看教材" : "閱讀教材"}</a>` : ""}${pdf ? `<a class="resource-link" href="${pdf}" target="_blank" rel="noopener">學生版 PDF ↗</a>` : ""}${solution ? `<a class="resource-link" href="${solution}" target="_blank" rel="noopener">詳解版 ↗</a>` : ""}</div></div></article>`;
+        return `<article class="resource-card"><div class="resource-cover" data-symbol="${esc(item.symbol)}"><span class="level">${esc(item.level)}</span><span class="symbol">${esc(item.symbol || "∑")}</span></div><div class="resource-body"><div class="resource-meta"><span>${esc(item.type)}${item.pages ? " · " + esc(item.pages) + " 頁" : ""}</span><span>${esc(item.date)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="resource-tags">${(item.tags || []).map(t => `<span class="resource-tag">${esc(t)}</span>`).join("")}</div><div class="resource-actions">${primary ? `<a class="resource-link primary" href="${primary}" ${page ? "" : 'target="_blank" rel="noopener"'}>${page ? "查看教材" : "閱讀教材"}</a>` : ""}${pdf ? `<a class="resource-link" href="${pdf}" target="_blank" rel="noopener">學生版 PDF ↗</a>` : ""}${solution ? `<a class="resource-link" href="${solution}" target="_blank" rel="noopener">詳解版 ↗</a>` : ""}</div></div></article>`;
       }).join("") || '<p class="catalog-empty">目前沒有符合條件的教材，請試試其他關鍵字。</p>';
       const count = document.getElementById("resourceCount");
       if (count) count.textContent = `目前顯示 ${items.length} 份教材`;
     };
     search?.addEventListener("input", render);
-    filterButtons.forEach(btn => btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); active = btn.dataset.filter || "all"; render();
-    }));
+    filters.forEach(select => select.addEventListener("change", render));
+    document.getElementById("clearMaterials").addEventListener("click", () => {
+      search.value = "";
+      filters.forEach(select => { select.value = ""; });
+      render();
+      search.focus();
+    });
     render();
   }
   const articleList = document.getElementById("scienceArticleList");
   if (articleList) {
     const search = document.getElementById("scienceSearch");
+    const contents = document.getElementById("scienceContents");
     const render = () => {
       const q = (search?.value || "").trim().toLocaleLowerCase();
       const items = (content.articles || []).filter(item => [item.title,item.category,item.description,...(item.tags || [])].join(" ").toLocaleLowerCase().includes(q));
+      contents.innerHTML = items.map(item =>
+        `<li><a href="#read-${esc(item.id)}">${esc(item.title)}</a></li>`
+      ).join("");
+      contents.parentElement.hidden = !items.length;
       articleList.innerHTML = items.map((item, i) => {
         const pdf = safeLink(item.pdf);
-        return `<article class="science-article"><div class="science-article-no">ARTICLE ${esc(item.number || String(i+1).padStart(3,"0"))} <span>${esc(item.date)}</span></div><div><p class="eyebrow">${esc(item.category)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="science-tags">${(item.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div><div class="science-actions">${pdf ? `<a class="science-primary" href="${pdf}" rel="noopener" target="_blank">閱讀完整文章 ↗</a><a href="${pdf}" download>下載 PDF ↓</a>` : '<span>文章即將公開</span>'}</div></div></article>`;
+        const other = items.find(article => article.id !== item.id);
+        const guide = item.guide?.length ? `<details class="reading-guide"><summary>閱讀前，先想一想</summary><ol>${item.guide.map(point => `<li>${esc(point)}</li>`).join("")}</ol></details>` : "";
+        return `<article class="science-article" id="read-${esc(item.id)}" tabindex="-1"><div class="science-article-no">ARTICLE ${esc(item.number || String(i+1).padStart(3,"0"))} <span>${esc(item.date)}</span></div><div><p class="eyebrow">${esc(item.category)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="science-tags">${(item.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>${guide}<div class="science-actions">${pdf ? `<a class="science-primary" href="${pdf}" rel="noopener" target="_blank">閱讀完整文章 ↗</a><a href="${pdf}" download>下載 PDF ↓</a>` : '<span>文章即將公開</span>'}</div><div class="reading-links"><a href="#scienceContents">回到文章目錄</a>${other ? `<a href="#read-${esc(other.id)}">延伸閱讀：${esc(other.title)}</a>` : ""}</div></div></article>`;
       }).join("") || '<p class="catalog-empty">目前沒有符合條件的文章。</p>';
       const count = document.getElementById("scienceCount");
-      if (count) count.textContent = `目前收錄 ${content.articles.length} 篇文章`;
+      if (count) count.textContent = `目前顯示 ${items.length} 篇，共 ${content.articles.length} 篇`;
     };
     search?.addEventListener("input", render);
     render();

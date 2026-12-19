@@ -37,16 +37,18 @@
       for (const value of new Set(values)) select.add(new Option(value, value));
     }
     const render = () => {
-      const q = (search?.value || "").trim().toLocaleLowerCase();
+      const normalize = value => value.replace(/\s+/g, "").toLocaleLowerCase();
+      const q = normalize(search?.value || "");
       const items = (content.materials || []).filter(item => {
         const inCategory = filters.every(select => !select.value || item[select.dataset.field] === select.value);
-        const haystack = [item.title, item.level, item.type, item.topic, item.description, ...(item.tags || [])].join(" ").toLocaleLowerCase();
-        return inCategory && (!q || haystack.includes(q));
+        const fields = [item.title, item.level, item.type, item.topic, item.description, ...(item.tags || [])];
+        return inCategory && (!q || normalize(fields.join(" ")).includes(q));
       });
       materialGrid.innerHTML = items.map(item => {
         const page = safeLink(item.page);
         const pdf = safeLink(item.pdf);
-        const symbols = { 幾何: "△", 代數: "x²", 函數: "ƒ(x)", 計數: "n!", 綜合: "∑", 機率: "P(A)" };
+        const collection = safeLink(item.collection?.pdf);
+        const symbols = { 幾何: "△", 代數: "x²", 函數: "ƒ(x)", 計數: "n!", 數論: "≡", 綜合: "∑", 機率: "P(A)" };
         const tags = (item.tags || []).map(tag => `<span class="resource-tag">${esc(tag)}</span>`).join("");
         const read = page
           ? `<a class="resource-link primary" href="${page}">查看教材</a>`
@@ -68,6 +70,7 @@
               <div class="resource-actions">
                 ${read}
                 ${pdf ? `<a class="resource-link" href="${pdf}" download>下載 PDF ↓</a>` : ""}
+                ${collection ? `<a class="resource-link" href="${collection}" download>${esc(item.collection.label)} ↓</a>` : ""}
               </div>
             </div>
           </article>`;

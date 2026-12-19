@@ -15,14 +15,62 @@ window.siteContent = {
       categories: ["junior", "advanced"],
       type: "講義",
       topic: "幾何",
-      pages: 18,
+      pages: 19,
       symbol: "△",
-      date: "2026.09",
-      description: "從三角形面積基本公式出發，整理作高、海龍公式、內點切割、等高、等底、全等、相似，並延伸至平面與空間的綜合問題。",
+      date: "2026.12.18",
+      description: "用 22 道例題練習分割面積、比較底和高，再以全等與相似處理立體截切和面積最值。",
       tags: ["國三", "科學班", "幾何", "面積比"],
       page: "resources/triangle-area/",
       pdf: "resources/triangle-area/triangle-area-student.pdf",
       solution: ""
+    },
+    {
+      "id": "congruence",
+      "title": "全等與相似",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 38,
+      "date": "2026.12.18",
+      "description": "從邊角條件判讀全等與相似，用旋轉、反射與比例解題。含 36 道武陵高中科學班歷屆選題。",
+      "tags": [
+        "全等判定",
+        "相似比",
+        "圖形變換"
+      ],
+      "pdf": "resources/handouts/congruence.pdf"
+    },
+    {
+      "id": "primes",
+      "title": "質數、整除與同餘",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "數論",
+      "pages": 26,
+      "date": "2026.12.18",
+      "description": "從因數與互質出發，練習平方餘數、指數週期與聯立同餘。七個單元共 66 題。",
+      "tags": [
+        "質數",
+        "同餘",
+        "費馬小定理"
+      ],
+      "pdf": "resources/handouts/primes.pdf"
+    },
+    {
+      "id": "vectors",
+      "title": "空間與平面向量",
+      "level": "高中",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 73,
+      "date": "2026.12.18",
+      "description": "用內積與外積求角度、距離、面積和體積。收錄 110 至 115 學年度學測選題 31 題，附公式與年度索引。",
+      "tags": [
+        "學測數學 A",
+        "向量",
+        "內積與外積"
+      ],
+      "pdf": "resources/handouts/vectors.pdf"
     },
     {
       "id": "quadratic-equations",
@@ -63,8 +111,8 @@ window.siteContent = {
       "type": "講義",
       "topic": "幾何",
       "pages": 34,
-      "date": "2026.12",
-      "description": "練習作高、求邊長、面積與分線長，再把平面幾何的方法用到立體圖形。",
+      "date": "2026.12.18",
+      "description": "從作高、對稱與角平分線求出分線長，再練習立體截面與距離。含 35 道例題、3 道類題及公式速查表。",
       "tags": [
         "三角形",
         "面積",
@@ -288,14 +336,34 @@ window.siteContent = {
       "pdf": "resources/handouts/divisors-quiz.pdf"
     },
     {
+      "id": "review-1",
+      "title": "第一次複習考｜畢氏定理、平面幾何與空間距離",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12.18",
+      "description": "依原詳解重建 9 題並重擬選項，練習整數邊三角形、長方體表面最短路徑與摺痕問題。另附第一至五次複習考合輯。",
+      "tags": [
+        "空間距離",
+        "摺紙",
+        "45 題合輯"
+      ],
+      "pdf": "resources/handouts/review-1.pdf",
+      "collection": {
+        "pdf": "resources/handouts/all-review.pdf",
+        "label": "下載 45 題合輯（20 頁）"
+      }
+    },
+    {
       "id": "cosine-review",
       "title": "第二次複習考｜餘弦定理與計數原理",
       "level": "國三科學班",
       "type": "複習卷",
       "topic": "綜合",
-      "pages": 3,
-      "date": "2026.12",
-      "description": "70 分鐘版，含 3 題單選與 6 題選填，依題意自行繪圖。",
+      "pages": 4,
+      "date": "2026.12.18",
+      "description": "70 分鐘，共 9 題。用餘弦定理求線段長度，練習排列限制與同物分配。",
       "tags": [
         "幾何",
         "計數"
@@ -321,11 +389,11 @@ window.siteContent = {
       "id": "review-3",
       "title": "第三次複習考｜畢氏、計數與直角坐標",
       "level": "國三科學班",
-      "type": "模擬考",
+      "type": "複習卷",
       "topic": "綜合",
       "pages": 4,
-      "date": "2026.12",
-      "description": "第一部分試題，45 分鐘。練習幾何、集合與坐標推理。",
+      "date": "2026.12.18",
+      "description": "45 分鐘，共 9 題。練習直線交點、取捨原理、斜邊上的高與絕對值方程式。",
       "tags": [
         "幾何",
         "計數",
@@ -340,12 +408,12 @@ window.siteContent = {
       "type": "複習卷",
       "topic": "綜合",
       "pages": 4,
-      "date": "2026.12",
-      "description": "本檔收錄第一部分，包含 3 題單選與 6 題選填。",
+      "date": "2026.12.18",
+      "description": "收錄原卷第一部分的 9 題，練習代數、計數、長方形摺紙與相似三角形的面積。",
       "tags": [
-        "幾何",
+        "代數",
         "計數",
-        "綜合"
+        "幾何"
       ],
       "pdf": "resources/handouts/review-4.pdf"
     },
@@ -355,9 +423,9 @@ window.siteContent = {
       "level": "國三科學班",
       "type": "複習卷",
       "topic": "綜合",
-      "pages": 5,
-      "date": "2026.12",
-      "description": "綜合試題，原訂 90 分鐘。第六次複習考與本卷題目相同。",
+      "pages": 4,
+      "date": "2026.12.18",
+      "description": "90 分鐘，共 9 題。練習多項式、整除條件、車廂排列與幾何推理。第六次複習考與本卷同題。",
       "tags": [
         "第六次複習考",
         "代數",

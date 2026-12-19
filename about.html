@@ -309,48 +309,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .course-info strong{display:block;font-family:var(--serif);font-size:18px;font-weight:500}
 .course-info small{color:var(--muted)}
 
-/* Resume builder */
-.resume-layer{position:fixed;inset:0;background:rgba(39,48,43,.64);backdrop-filter:blur(5px);z-index:100;display:none;overflow:auto;padding:24px}
-.resume-layer.open{display:block}
-.builder{max-width:1180px;margin:auto;display:grid;grid-template-columns:310px 1fr;gap:16px}
-.controls{background:var(--paper);padding:24px;position:sticky;top:0;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
-.controls h3{font-family:var(--serif);font-size:28px;font-weight:500;margin:0 0 8px}
-.controls p{font-size:12px;color:var(--muted)}
-.controlrow{padding:12px 0;border-top:1px solid var(--line)}
-.controlrow label{display:flex;align-items:center;gap:9px;font-size:13px;cursor:pointer}
-.ctrl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.resume-paper{background:#fff;color:#1c211e;min-height:1123px;padding:58px 66px;box-shadow:0 20px 70px rgba(0,0,0,.22)}
-.r-head{display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:1.5px solid #222;padding-bottom:20px;margin-bottom:24px}
-.r-head h1{font-family:var(--serif);font-size:38px;font-weight:500;margin:0}
-.r-head .sub{font-size:14px;color:#555;margin-top:4px}
-.r-contact{text-align:right;font-size:11px;color:#555}
-.r-section{margin:23px 0}
-.r-section.hidden{display:none}
-.r-section h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #bbb;padding-bottom:5px;margin:0 0 12px}
-.r-item{display:grid;grid-template-columns:125px 1fr;gap:16px;margin:11px 0}
-.r-date{font-size:11px;color:#666}
-.r-item h3{font-size:14px;margin:0 0 3px}
-.r-item p{font-size:12px;line-height:1.5;color:#444;margin:0}
-.r-list{margin:0;padding-left:18px;font-size:12px;color:#444}
-.r-note{font-size:10px;color:#777;margin-top:18px}
-
-/* language */
-.en-only{display:none}
-body.resume-en .zh-only{display:none!important}
-body.resume-en .en-only{display:block!important}
-
-
-
-
-@media print{
-  body{background:#fff}
-  header,main,footer,.controls{display:none!important}
-  .resume-layer{display:block!important;position:static;background:none;padding:0}
-  .builder{display:block;max-width:none}
-  .resume-paper{box-shadow:none;min-height:auto;padding:0;margin:0}
-  @page{size:A4;margin:14mm}
-}
-
 /* Public Resources */
 .resources-toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
 .resource-search{flex:1;min-width:240px;max-width:430px;display:flex;align-items:center;border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:0 14px}
@@ -905,6 +863,11 @@ html,body{max-width:100%;overflow-x:hidden}
   .portrait .caption{display:block}
   .caption strong{display:block;margin-top:3px}
 }
+.page-about .cv-link{margin-top:22px;font:600 1rem/1.45 var(--sans);padding:12px 20px}
+.page-about .cvpromo{border-radius:17px;padding:clamp(24px,4vw,48px)}
+.page-about .cvpromo h3{font-size:clamp(1.5rem,4vw,2rem)}
+.page-about .cvpromo a{justify-self:start;font-size:1rem}
+@media print{header,.cv-link,.cvpromo,footer{display:none}}
 </style><link rel="stylesheet" media="screen" href="visual.css?v=learning-2">
 </head>
 <body class="page-about">
@@ -931,6 +894,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="about-intro">
 <p class="about-kicker">Mathematics · Education · Teaching</p>
 <p class="about-lead">從數學專業出發，走進教育與教學現場；這裡整理我的學習歷程、對教學的理解，以及目前持續累積的實務經驗。</p>
+<a class="btn primary cv-link" href="resume.html">查看教學履歷 →</a>
 </div>
 <nav aria-label="關於我章節" class="about-index">
 <a href="#about-01"><span>01</span><strong>我是誰</strong></a>
@@ -1036,273 +1000,17 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="wrap">
 <div class="cvpromo">
 <div>
-<p class="eyebrow">CV / RESUME GENERATOR</p>
-<h3>同一份網站資料，直接輸出不同履歷。</h3>
-<p>中文履歷、英文 Academic CV、教師應徵版或申請用版本，都不需要重新打一次資料。</p>
+<p class="eyebrow">TEACHING RÉSUMÉ</p>
+<h3>李明諭的教學履歷</h3>
+<p>查看學歷、教學經歷和代表作品。可切換中英文，自訂內容並列印成 A4 履歷。</p>
 </div>
-<button class="btn primary" onclick="openResume()">開啟履歷產生器</button>
+<a class="btn primary" href="resume.html">查看教學履歷 →</a>
 </div>
 </div>
 </section>
 </main>
 <footer><div class="wrap"><span>© 李明諭 · Personal Teaching Portfolio</span><span>Mathematics · Education · Teaching</span></div></footer>
-<!-- Resume Builder -->
-<div class="resume-layer" id="resumeLayer">
-<div class="builder">
-<aside class="controls">
-<h3>履歷產生器</h3>
-<p>選擇語言與要輸出的區塊。列印時只會輸出右側 A4 履歷。</p>
-<div class="controlrow">
-<strong style="font-size:12px">語言</strong>
-<div class="ctrl-actions">
-<button class="navbtn" onclick="setResumeLang('zh')">中文</button>
-<button class="navbtn" onclick="setResumeLang('en')">English</button>
-</div>
-</div>
-<div class="controlrow">
-<strong style="font-size:12px">用途快速設定</strong>
-<div class="preset-grid">
-<button class="preset" onclick="applyPreset('general')">一般中文履歷</button>
-<button class="preset" onclick="applyPreset('abroad')">國外申請 CV</button>
-<button class="preset" onclick="applyPreset('teacher')">教師應徵版</button>
-<button class="preset" onclick="applyPreset('tutoring')">家教／課程合作</button>
-</div>
-</div>
-<div class="controlrow"><label><input checked="" data-toggle="education" type="checkbox"/> 學歷 Education</label></div>
-<div class="controlrow"><label><input checked="" data-toggle="teaching" type="checkbox"/> 教學經歷 Teaching</label></div>
-<div class="controlrow"><label><input checked="" data-toggle="skills" type="checkbox"/> 專長 Skills</label></div>
-<div class="controlrow"><label><input data-toggle="services" type="checkbox"/> 課程服務 Teaching Services</label></div>
-<div class="ctrl-actions">
-<button class="btn primary" onclick="window.print()">列印 / 儲存 PDF</button>
-<button class="btn" onclick="closeResume()">關閉</button>
-</div>
-<p style="margin-top:16px">iPhone：列印 → 預覽頁雙指放大 → 分享 → 儲存到「檔案」，即可得到 PDF。</p>
-</aside>
-<article class="resume-paper" id="resumePaper">
-<div class="r-head">
-<div>
-<h1 class="zh-only">李明諭</h1>
-<h1 class="en-only">Ming-Yu Li</h1>
-<div class="sub zh-only">數學 · 教育 · 教學設計</div>
-<div class="sub en-only">Mathematics · Education · Teaching &amp; Learning Design</div>
-</div>
-<div class="r-contact">
-<div>GitHub: mingyuli0630-del</div>
-</div>
-</div>
-<section class="r-section" data-section="education">
-<h2 class="zh-only">學歷</h2><h2 class="en-only">Education</h2>
-<div class="r-item">
-<div class="r-date">Education</div>
-<div>
-<h3 class="zh-only">國立臺灣大學 · 數學系</h3>
-<h3 class="en-only">National Taiwan University · Department of Mathematics</h3>
-<p class="zh-only">數學專業訓練，並投入中等教育師資培育與教學實務。</p>
-<p class="en-only">Mathematics training with continued engagement in secondary teacher education and classroom practice.</p>
-</div>
-</div>
-</section>
-<section class="r-section" data-section="teaching">
-<h2 class="zh-only">教學經歷</h2><h2 class="en-only">Teaching Experience</h2>
-<div id="resumeTeaching"></div>
-</section>
-<section class="r-section" data-section="skills">
-<h2 class="zh-only">專長</h2><h2 class="en-only">Skills &amp; Interests</h2>
-<ul class="r-list zh-only">
-<li>國高中數學教學與升學複習</li>
-<li>教材、考卷與課程設計</li>
-<li>數位筆跡與 iPad 教學</li>
-<li>數學教育與學習設計</li>
-</ul>
-<ul class="r-list en-only">
-<li>Secondary mathematics teaching and exam preparation</li>
-<li>Curriculum, worksheet, and assessment design</li>
-<li>Digital ink and iPad-supported instruction</li>
-<li>Mathematics education and learning design</li>
-</ul>
-</section>
-<section class="r-section hidden" data-section="services">
-<h2 class="zh-only">課程服務</h2><h2 class="en-only">Teaching Services</h2>
-<ul class="r-list zh-only">
-<li>國小至高中數學；實體一對一、雙人與三人以上小組課程，另有線上一對一</li>
-<li>課內進度、段考、會考、學測、分科、資優／科學班與進階課程</li>
-<li>實體整組時薪：一人 NT$1,200、兩人 NT$1,500、三人以上 NT$1,800；線上一對一 NT$1,000／小時</li>
-</ul>
-<ul class="r-list en-only">
-<li>Mathematics instruction from elementary through senior high school; in-person individual and group classes, plus online one-on-one lessons</li>
-<li>School curriculum, major examinations, advanced mathematics, and enrichment programs</li>
-<li>In-person hourly total: NT$1,200 (one student), NT$1,500 (two), NT$1,800 (three or more). Online one-on-one: NT$1,000/hour</li>
-</ul>
-</section>
-<p class="r-note zh-only">此履歷由個人網站資料自動產生；正式申請時可依用途調整內容與順序。</p>
-<p class="r-note en-only">This CV is generated from the same profile data used by the personal website and can be tailored for specific applications.</p>
-</article>
-</div>
-</div>
 <script>
-/*
-  核心概念：
-  未來只維護 profileData。
-  網站與履歷都從同一份資料生成。
-*/
-const profileData = {
-  experience: [
-    {
-      period:"2021.09 — PRESENT",
-      schoolTerm:"",
-      type:"Private Tutoring",
-      zhTitle:"個別家教",
-      enTitle:"Private Mathematics Tutoring",
-      zhRole:"國小至高中數學",
-      enRole:"Elementary to Senior High School Mathematics",
-      zh:"2021 年起持續從事個別家教，授課範圍涵蓋國小至高中數學。",
-      en:"Individualized mathematics instruction across elementary to senior high school, including school curriculum, exam preparation, learning diagnosis, and tailored materials."
-    },
-    {
-      period:"2024.01 — 2025.02",
-      schoolTerm:"",
-      type:"Individual Instruction",
-      zhTitle:"明光義塾",
-      enTitle:"Meiko Individualized Learning Center",
-      zhRole:"數學科個別指導教師",
-      enRole:"Individual Mathematics Instructor",
-      zh:"於明光義塾擔任數學科個別指導教師。",
-      en:"Provided individualized mathematics instruction with pacing, explanations, and practice adapted to each student's learning needs."
-    },
-    {
-      period:"2025.08 — 2026.01",
-      schoolTerm:"114-1",
-      type:"Teaching Practicum",
-      zhTitle:"臺北市立第一女子高級中學",
-      enTitle:"Taipei First Girls High School",
-      zhRole:"數學科教育實習｜114-1",
-      enRole:"Mathematics Teaching Practicum",
-      zh:"114-1 學期於臺北市立第一女子高級中學進行數學科教育實習。",
-      en:"Completed a secondary mathematics teaching practicum involving classroom observation, lesson planning, instructional materials, teaching practice, and school-based experience."
-    },
-    {
-      period:"2026.02 — 2026.05",
-      schoolTerm:"114-2",
-      type:"High School Teaching",
-      zhTitle:"治平高級中等學校",
-      enTitle:"Chih Ping Senior High School",
-      zhRole:"數學科兼課教師｜114-2",
-      enRole:"Part-time Mathematics Teacher",
-      zh:"114-2 學期於治平高級中等學校擔任數學科兼課教師。",
-      en:"Taught senior high school mathematics courses, with experience in course pacing, classroom instruction, and student interaction."
-    },
-    {
-      period:"2026.04 — PRESENT",
-      schoolTerm:"",
-      type:"Group Instruction",
-      zhTitle:"興儒補習班",
-      enTitle:"Xingru Cram School",
-      zhRole:"數學科團班教師",
-      enRole:"Group Mathematics Instructor",
-      zh:"2026 年 4 月起於興儒補習班擔任數學科團班教師。",
-      en:"Teach junior high group mathematics and advanced courses, including science-program preparation, instructional materials, and assessment design."
-    }
-  ]
-};
-
-const siteExperience=document.querySelector("#siteExperience");
-if(siteExperience) siteExperience.innerHTML=profileData.experience.map(x=>`
-  <article>
-    <div class="k">${x.period}</div>
-    <div>
-      <h3>${x.zhTitle}</h3>
-      <div class="role">${x.zhRole}</div>
-      <p>${x.zh}</p>
-    </div>
-  </article>
-`).join("");
-
-const resumeTeaching=document.querySelector("#resumeTeaching");
-if(resumeTeaching) resumeTeaching.innerHTML=profileData.experience.map(x=>`
-  <div class="r-item">
-    <div class="r-date">${x.period}</div>
-    <div>
-      <h3 class="zh-only">${x.zhTitle}</h3>
-      <h3 class="en-only">${x.enTitle}</h3>
-      <p class="zh-only"><strong>${x.zhRole}</strong><br>${x.zh}</p>
-      <p class="en-only"><strong>${x.enRole}</strong><br>${x.en}</p>
-    </div>
-  </div>
-`).join("");
-
-function openResume(){
-  document.getElementById("resumeLayer")?.classList.add("open");
-  document.body.style.overflow="hidden";
-}
-function closeResume(){
-  document.getElementById("resumeLayer")?.classList.remove("open");
-  document.body.style.overflow="";
-}
-function setResumeLang(lang){
-  document.body.classList.toggle("resume-en",lang==="en");
-}
-
-function applyPreset(type){
-  const presets={
-    general:{lang:"zh",sections:["education","teaching","projects","growth","skills"]},
-    abroad:{lang:"en",sections:["education","teaching","projects","growth","skills"]},
-    teacher:{lang:"zh",sections:["education","teaching","projects","growth","skills"]},
-    tutoring:{lang:"zh",sections:["education","teaching","projects","skills","services"]}
-  };
-  const p=presets[type];
-  if(!p) return;
-  setResumeLang(p.lang);
-  document.querySelectorAll("[data-toggle]").forEach(cb=>{
-    cb.checked=p.sections.includes(cb.dataset.toggle);
-    const section=document.querySelector(`[data-section="${cb.dataset.toggle}"]`);
-    if(section) section.classList.toggle("hidden",!cb.checked);
-  });
-}
-document.querySelectorAll("[data-toggle]").forEach(cb=>{
-  cb.addEventListener("change",()=>{
-    const section=document.querySelector(`[data-section="${cb.dataset.toggle}"]`);
-    if(section) section.classList.toggle("hidden",!cb.checked);
-  });
-});
-document.getElementById("resumeLayer")?.addEventListener("click",e=>{
-  if(e.target.id==="resumeLayer") closeResume();
-});
-
-const resourceData=[
-{id:"triangle-area",title:"三角形面積與面積比",level:"國三科學班",categories:["junior","advanced"],type:"幾何專題講義",symbol:"△",version:"2026.09",description:"從三角形面積基本公式出發，整理作高、海龍公式、內點切割、等高、等底、全等、相似，並延伸至平面與空間的綜合問題。",tags:["國三","科學班","幾何","面積比"],contents:"22 個例題、六大核心關係、延伸綜合與一頁總整理",files:"18 頁學生版 PDF",page:"resources/triangle-area/",student:"resources/triangle-area/triangle-area-student.pdf",solution:""}
-];
-let currentResourceFilter="all";
-function renderResources(){
- const grid=document.getElementById("resourceGrid"); if(!grid)return;
- const q=(document.getElementById("resourceSearch")?.value||"").trim().toLowerCase();
- const items=resourceData.filter(r=>{const f=currentResourceFilter==="all"||r.categories.includes(currentResourceFilter);const hay=[r.title,r.level,r.type,r.description,...r.tags].join(" ").toLowerCase();return f&&(!q||hay.includes(q));});
- grid.innerHTML=items.map(r=>`<article class="resource-card"><div class="resource-cover"><span class="level">${r.level}</span><span class="symbol">${r.symbol}</span></div><div class="resource-body"><div class="resource-meta"><span>${r.type}</span><span>${r.version}</span></div><h3>${r.title}</h3><p>${r.description}</p><div class="resource-tags">${r.tags.map(t=>`<span class="resource-tag">${t}</span>`).join("")}</div><div class="resource-actions">${r.page?`<a class="resource-link primary" href="${r.page}">查看教材</a>`:`<button class="resource-link primary" onclick="openResource('${r.id}')">查看教材</button>`}<a class="resource-link ${r.student?'':'disabled'}" ${r.student?`href="${r.student}" target="_blank"`:""}>學生版 PDF</a><a class="resource-link ${r.solution?'':'disabled'}" ${r.solution?`href="${r.solution}" target="_blank"`:""}>詳解版</a></div></div></article>`).join("");
- document.getElementById("resourceCount").textContent=`目前顯示 ${items.length} 份教材／資料`;
-}
-function openResource(id){
- const r=resourceData.find(x=>x.id===id); if(!r)return;
- document.getElementById("resourceModalType").textContent=`${r.type} · ${r.version}`;
- document.getElementById("resourceModalTitle").textContent=r.title;
- document.getElementById("resourceModalDesc").textContent=r.description;
- document.getElementById("resourceModalLevel").textContent=r.level;
- document.getElementById("resourceModalVersion").textContent=r.version;
- document.getElementById("resourceModalContents").textContent=r.contents;
- document.getElementById("resourceModalFiles").textContent=r.files;
- document.getElementById("resourceModal").classList.add("open");
- document.body.style.overflow="hidden";
-}
-function closeResource(){document.getElementById("resourceModal")?.classList.remove("open");document.body.style.overflow="";}
-document.addEventListener("DOMContentLoaded",()=>{
- renderResources();
- document.getElementById("resourceSearch")?.addEventListener("input",renderResources);
- document.querySelectorAll("#resourceFilters .filter-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#resourceFilters .filter-btn").forEach(x=>x.classList.remove("active"));btn.classList.add("active");currentResourceFilter=btn.dataset.filter;renderResources();}));
- document.getElementById("resourceModal")?.addEventListener("click",e=>{if(e.target.id==="resourceModal")closeResource();});
-});
-
-
-
-
-
 (()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('siteNav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}));})();
 </script></body>
 </html>

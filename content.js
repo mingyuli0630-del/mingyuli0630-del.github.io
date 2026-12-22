@@ -432,6 +432,23 @@ window.siteContent = {
         "數論"
       ],
       "pdf": "resources/handouts/review-5.pdf"
+    },
+    {
+      "id": "review-7",
+      "title": "第七次複習考｜二次函數、平面與空間幾何、數論與計數",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12.22",
+      "description": "90 分鐘，共 3 題單選、6 題填充。練習二次函數的最大值與最小值、直線與平面的垂直關係、三角形面積比及正因數計數。",
+      "tags": [
+        "二次函數",
+        "空間幾何",
+        "外心",
+        "正因數"
+      ],
+      "pdf": "resources/handouts/review-7.pdf"
     }
     // 新教材請加在這裡；前一筆的結尾需要逗號。
   ],

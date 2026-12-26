@@ -25,6 +25,22 @@ window.siteContent = {
       solution: ""
     },
     {
+      "id": "circle",
+      "title": "圓的性質",
+      "level": "國三科學班",
+      "type": "講義",
+      "topic": "幾何",
+      "pages": 32,
+      "date": "2026.12.26",
+      "description": "從時鐘夾角與弦心距出發，練習圓周角、切線、圓冪與圓錐截面。共 11 章，含 36 道武陵高中科學班選題及公式速查表。",
+      "tags": [
+        "四點共圓",
+        "公切線",
+        "托勒密定理"
+      ],
+      "pdf": "resources/handouts/circle.pdf"
+    },
+    {
       "id": "congruence",
       "title": "全等與相似",
       "level": "國三科學班",
@@ -111,8 +127,8 @@ window.siteContent = {
       "type": "講義",
       "topic": "幾何",
       "pages": 34,
-      "date": "2026.12.20",
-      "description": "對照不同年度的拼圖與正方形題，練習作高、求分線長與立體距離。含 35 道例題、3 道類題及公式速查表。",
+      "date": "2026.12.26",
+      "description": "對照不同年度的拼圖與正方形題，練習作高、求分線長與立體距離。並列武陵高中科學班 111 學年度第 1 題與改編題，練習判斷全等的充分條件。",
       "tags": [
         "三角形",
         "面積",
@@ -449,6 +465,22 @@ window.siteContent = {
         "正因數"
       ],
       "pdf": "resources/handouts/review-7.pdf"
+    },
+    {
+      "id": "review-8",
+      "title": "第八次複習考｜數與代數、圓與旋轉、機率與邏輯推理",
+      "level": "國三科學班",
+      "type": "複習卷",
+      "topic": "綜合",
+      "pages": 4,
+      "date": "2026.12.26",
+      "description": "90 分鐘，共 3 題單選、6 題填充。練習數位計數、圓周角、正六邊形翻滾的弧長與抽球機率。",
+      "tags": [
+        "不變量",
+        "旋轉",
+        "機率"
+      ],
+      "pdf": "resources/handouts/review-8.pdf"
     }
     // 新教材請加在這裡；前一筆的結尾需要逗號。
   ],

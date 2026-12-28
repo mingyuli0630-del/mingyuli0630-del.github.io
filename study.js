@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id);
-let state=window.studyState={recent:[],saved:[],pages:{},theme:'auto'};
+let state=window.studyState={recent:[],saved:[],done:[],pages:{},theme:'auto'};
 try{Object.assign(state,JSON.parse(localStorage.getItem('mathStudy')))}catch{}
 function persist(){try{localStorage.setItem('mathStudy',JSON.stringify(state))}catch{if($('notice'))$('notice').textContent='瀏覽器未允許儲存，紀錄僅保留到本頁關閉。'}}
 window.clearHistory=()=>{
@@ -28,19 +28,61 @@ document.addEventListener('DOMContentLoaded',()=>{
  const books=window.siteContent?.materials||[],articles=window.siteContent?.articles||[];
  const find=id=>books.find(x=>x.id===id);
  if($('map')){
+ const token=m=>m.pdf+'@'+m.date;
+ const message=$('transferMsg');
+ $('backup').onclick=()=>{
+ const {saved,recent,done,pages}=state;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'mathStudy1',saved,recent,done,pages})],{type:'application/json'}));
+ a.download='數學學習紀錄.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ message.textContent='已匯出 '+saved.length+' 份收藏與 '+done.length+' 項完成紀錄。';
+ };
+ $('restore').onclick=()=>$('recordFile').click();
+ $('recordFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+ if(file.size>1000000)throw Error();
+ const data=JSON.parse(await file.text());
+ if(data?.format!=='mathStudy1'||!data.pages||typeof data.pages!=='object'||Array.isArray(data.pages))throw Error();
+ const ids=new Set(books.map(m=>m.id));
+ const result={};
+ for(const k of ['saved','recent','done']){
+ if(!Array.isArray(data[k]))throw Error();
+ result[k]=[...new Set([...state[k],...data[k].filter(id=>ids.has(id))])];
+ }
+ result.recent=result.recent.slice(0,20);
+ for(const m of [...books,...articles]){
+ const k=token(m),n=data.pages[k];
+ if(!state.pages[k]&&Number.isInteger(n)&&n>0&&n<=(m.pages||10000))state.pages[k]=n;
+ }
+ Object.assign(state,result);persist();window.refreshLibrary();
+ $('routes').querySelector('[aria-pressed=true]').click();
+ message.textContent='合併完成，共 '+state.saved.length+' 份收藏、'+state.done.length+' 項已完成。';
+ }catch{message.textContent='無法匯入，請選擇本站匯出的 JSON 紀錄檔。'}
+ };
  const paths=[
- ['幾何','從直角三角形出發，先學會比較面積，再用相似與圓周角解題。','triangle-metrics triangle-area congruence circle coordinate-geometry review-8'],
- ['代數與函數','先熟悉多項式運算，從因式分解進入方程式，再畫出函數圖形。','polynomial-quiz factoring-review quadratic-equations roots-quiz quadratic-functions exponents'],
+ ['幾何','從直角三角形出發，先學會比較面積，再用相似與圓周角解題。','triangle-metrics triangle-area congruence circle pythagoras-cosine cosine-quiz coordinate-geometry review-8'],
+ ['代數與函數','先熟悉多項式運算，從因式分解進入方程式，再畫出函數圖形。','polynomial-quiz factoring-review quadratic-equations roots-quiz grade8-review-a quadratic-functions exponents waves'],
  ['數論與機率','從質因數分解與因數個數練習分類計數，再用條件機率更新判斷。','primes divisors-quiz counting counting-quiz bayes'],
  ['空間與向量','先辨認空間裡的直線和平面，再用坐標與向量求角度和距離。','space coordinate-geometry vectors'],
- ['科學班複習','依序計時練習。第五與第六次同題，第四次只收錄第一部分。','review-1 cosine-review review-3 review-4 review-5 review-7 review-8']];
- $('routes').innerHTML='<div class="shelf">'+paths.map(([title],i)=>'<button data-path="'+i+'">'+title+'</button>').join('')+'</div><p></p><ol></ol><a href="lab.html">前往數學實驗室 ↗</a>';
+ ['科學班複習','依序計時練習。第五與第六次同題，第四次只收錄第一部分。','review-1 cosine-review cosine-mock review-3 review-4 review-5 review-7 review-8']];
+ $('routes').innerHTML='<div class="shelf">'+paths.map(([title],i)=>'<button data-path="'+i+'">'+title+'</button>').join('')+'</div><p></p><div class="completion"><progress id="meter" aria-label="主題進度"></progress><span id="doneCount" role="status"></span></div><ol></ol><a href="lab.html">前往數學實驗室 ↗</a>';
  const tabs=[...document.querySelectorAll('[data-path]')];
  tabs.forEach((b,i)=>b.onclick=()=>{
  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
  $('routes').querySelector('p').textContent=paths[i][1];
- $('routes').querySelector('ol').replaceChildren(...paths[i][2].split(' ').map(find).filter(Boolean).map(m=>{
- const li=document.createElement('li'),btn=document.createElement('button');btn.dataset.book=m.id;btn.textContent=m.title+' · '+m.pages+' 頁';li.append(btn);return li;
+ const steps=paths[i][2].split(' ').map(find).filter(Boolean);
+ function update(){
+ const count=steps.filter(m=>state.done.includes(m.id)).length;
+ $('meter').max=steps.length;$('meter').value=count;
+ $('doneCount').textContent=count===steps.length?'這條路徑已全部完成！':'已完成 '+count+' / '+steps.length;
+ }
+ update();
+ $('routes').querySelector('ol').replaceChildren(...steps.map(m=>{
+ const li=document.createElement('li'),btn=document.createElement('button');btn.dataset.book=m.id;btn.textContent=m.title+' · '+m.pages+' 頁';const label=document.createElement('label'),check=document.createElement('input');
+ check.type='checkbox';check.checked=state.done.includes(m.id);check.setAttribute('aria-label',m.title+' 已完成');
+ check.onchange=()=>{state.done=check.checked?[...state.done,m.id]:state.done.filter(id=>id!==m.id);persist();update()};
+ label.append(check,'已完成');li.append(btn,label);return li;
  }));
  });tabs[0].click();
  function focusMap(){if(location.hash==='#map'){$('map').open=true;$('map').scrollIntoView()}}
@@ -54,7 +96,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  if(!$('map')&&!$('scienceArticleList'))return;
  const d=document.createElement('dialog');d.id='reader';d.setAttribute('aria-labelledby','bookName');
- d.innerHTML='<div class="booktop"><strong id="bookName"></strong><a id="original" target="_blank" rel="noopener">原檔 ↗</a><button id="closeBook">關閉</button></div><div id="paper"><canvas></canvas></div><div class="pager"><button id="prev" aria-label="上一頁">‹</button><input id="pageNum" aria-label="頁碼" type="number" min="1"><span id="total"></span><button id="next" aria-label="下一頁">›</button><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button><button id="full">全螢幕</button></div><div id="also"></div>';
+ d.innerHTML='<div class="booktop"><strong id="bookName"></strong><button id="copyPage" disabled>分享此頁</button><a id="original" target="_blank" rel="noopener">原檔 ↗</a><button id="closeBook">關閉</button></div><div id="paper"><canvas></canvas></div><div class="pager"><button id="prev" aria-label="上一頁">‹</button><input id="pageNum" aria-label="頁碼" type="number" min="1"><span id="total"></span><button id="next" aria-label="下一頁">›</button><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button><button id="full">全螢幕</button></div><div id="also"></div>';
  document.body.append(d);
  let doc,item,key,page,zoom,serial=0,job,trigger;
  const canvas=d.querySelector('canvas'),paper=$('paper');
@@ -71,16 +113,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  canvas.width=vp.width;canvas.height=vp.height;canvas.style.width=w+'px';
  paper.scrollTo(0,0);job=pg.render({canvasContext:canvas.getContext('2d'),viewport:vp});await job.promise;
  if(id!==serial)return;
- state.pages[key]=page;
+ $('copyPage').disabled=false;state.pages[key]=page;
  if(find(item.id))state.recent=[item.id,...state.recent.filter(x=>x!==item.id)].slice(0,20);
  persist();
  }catch(e){if(id===serial)fail()}
  }
- async function open(m,b){
+ async function open(m,b,start){
  if(!m)return;
  if(!d.open){trigger=b;d.showModal()}
  const id=++serial;job?.cancel();doc?.destroy();doc=null;canvas.width=1;canvas.height=1;
- item=m;key=m.pdf+'@'+m.date;zoom=1;$('bookName').textContent=m.title;$('original').href=m.pdf;$('total').textContent='讀取中';$('pageNum').value='';
+ $('copyPage').disabled=true;item=m;key=m.pdf+'@'+m.date;zoom=1;$('bookName').textContent=m.title;$('original').href=m.pdf;$('total').textContent='讀取中';$('pageNum').value='';
  const others=find(m.id)?books.filter(x=>x.topic===m.topic).sort((a,b)=>Number(b.level===m.level)-Number(a.level===m.level)):articles;
  $('also').replaceChildren(...others.filter(x=>x.id!==m.id).slice(0,2).map(x=>{
  const button=document.createElement('button');button.textContent='延伸 · '+x.title;button.onclick=()=>open(x,trigger);return button;
@@ -89,16 +131,28 @@ document.addEventListener('DOMContentLoaded',()=>{
  const lib=await import('./pdfjs/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs',document.baseURI).href;
  const loaded=await lib.getDocument({url:m.pdf,isEvalSupported:false}).promise;
  if(id!==serial){loaded.destroy();return}
- doc=loaded;$('total').textContent='/ '+doc.numPages;$('pageNum').max=doc.numPages;draw(state.pages[key]||1);
+ doc=loaded;$('total').textContent='/ '+doc.numPages;$('pageNum').max=doc.numPages;draw(start||state.pages[key]||1);
  }catch{if(id===serial)fail()}
  }
+ $('copyPage').onclick=async()=>{
+ const url=new URL(location.href);url.hash='page/'+encodeURIComponent(item.id)+'/'+page;
+ try{await navigator.clipboard.writeText(url.href);$('copyPage').textContent='已複製';setTimeout(()=>$('copyPage').textContent='分享此頁',1600)}
+ catch{prompt('請複製這一頁的網址',url.href)}
+ };
+ function follow(){
+ const parts=location.hash.match(/^#page\/([A-Za-z0-9_-]+)\/(\d+)$/);
+ if(!parts)return;
+ const m=($('map')?books:articles).find(x=>x.id===parts[1]);
+ if(m)open(m,null,Number(parts[2]));
+ }
+ follow();addEventListener('hashchange',follow);
  $('prev').onclick=()=>draw(page-1);$('next').onclick=()=>draw(page+1);
  $('pageNum').onchange=e=>draw(+e.target.value);
  $('plus').onclick=()=>{zoom=Math.min(3,zoom+.25);draw(page)};
  $('minus').onclick=()=>{zoom=Math.max(.5,zoom-.25);draw(page)};
  $('full').onclick=()=>{d.classList.toggle('wide');$('full').textContent=d.classList.contains('wide')?'還原':'全螢幕';draw(page)};
  $('closeBook').onclick=()=>d.close();
- d.onclose=()=>{serial++;job?.cancel();doc?.destroy();doc=null;window.refreshLibrary?.();if(trigger?.isConnected)trigger.focus({preventScroll:true});else document.querySelector('#resourceGrid [data-book="'+trigger?.dataset.book+'"]')?.focus({preventScroll:true})};
+ d.onclose=()=>{if(location.hash.startsWith('#page/'))history.replaceState(null,'',location.pathname+location.search);serial++;job?.cancel();doc?.destroy();doc=null;window.refreshLibrary?.();if(trigger?.isConnected)trigger.focus({preventScroll:true});else document.querySelector('#resourceGrid [data-book="'+trigger?.dataset.book+'"]')?.focus({preventScroll:true})};
  d.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')draw(page-1);if(e.key==='ArrowRight')draw(page+1)};
  let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(d.open)draw(page)},180)});
  document.addEventListener('click',async e=>{

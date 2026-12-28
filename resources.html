@@ -933,7 +933,7 @@ html,body{max-width:100%;overflow-x:hidden}
   #resourceGrid .resource-cover .symbol { font-size: 2rem; top: 18px; }
 }
 </style>
-<link rel="stylesheet" media="screen" href="study.css"><script src="study.js"></script>
+<link rel="stylesheet" media="screen" href="study.css?v=2"><script src="study.js?v=2"></script>
 </head>
 <body class="page-resources">
 <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -955,6 +955,9 @@ html,body{max-width:100%;overflow-x:hidden}
 <h2>公開教材圖書館</h2>
 <p>依年級或單元找教材，從上次讀到的那一頁繼續。收藏與閱讀紀錄只存於這台裝置的瀏覽器。</p>
 </div>
+<details id="transfer"><summary>我的學習紀錄 · 匯出與匯入</summary>
+<p>把收藏、最近閱讀、頁碼與已完成項目存成檔案，在其他裝置匯入。合併時保留兩邊的收藏和完成項目，同一份教材以本機頁碼為準。備份檔含個人閱讀紀錄，請自行保管。</p>
+<button id="backup">匯出紀錄</button> <button id="restore">匯入紀錄</button><input id="recordFile" type="file" hidden accept=".json"><p id="transferMsg" role="status"></p></details>
 <details id="map"><summary>數學學習地圖 <span>選擇主題，循序練習</span></summary><div id="routes"></div></details>
 <div class="shelf"><button data-view="all" aria-pressed="true">全部教材</button><button data-view="saved">我的收藏</button><button data-view="recent">最近閱讀</button><button data-view="latest">最近更新</button></div>
 <div id="batch"><label>建議程度 <select id="difficulty"><option value="">全部程度</option><option>基礎</option><option>進階</option><option>資優</option></select></label><button id="pack">打包目前結果 ↓</button><button id="forget" hidden>清除閱讀紀錄</button><span role="status" id="notice"></span></div>

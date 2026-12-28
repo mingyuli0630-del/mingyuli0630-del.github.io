@@ -36,28 +36,41 @@
       const values = (content.materials || []).map(item => item[select.dataset.field]).filter(Boolean);
       for (const value of new Set(values)) select.add(new Option(value, value));
     }
+    let view = 'all';
+    const difficulty = document.getElementById('difficulty');
+    const rank = item => item.level.includes('科學班') ? '資優' : item.level === '高中' ? '進階' : '基礎';
+    const covers = 'triangle-area circle congruence primes vectors quadratic-equations pythagoras-cosine triangle-metrics counting coordinate-geometry quadratic-functions exponents bayes waves space polynomial-quiz roots-quiz factoring-review grade8-review-a cosine-quiz counting-quiz divisors-quiz review-1 cosine-review cosine-mock review-3 review-4 review-5 review-7 review-8'.split(' ');
     const render = () => {
+      const {saved, recent} = window.studyState;
       const normalize = value => value.replace(/\s+/g, "").toLocaleLowerCase();
       const q = normalize(search?.value || "");
       const items = (content.materials || []).filter(item => {
         const inCategory = filters.every(select => !select.value || item[select.dataset.field] === select.value);
         const fields = [item.title, item.level, item.type, item.topic, item.description, ...(item.tags || [])];
-        return inCategory && (!q || normalize(fields.join(" ")).includes(q));
+        return (!difficulty.value || rank(item) === difficulty.value) &&
+          (view !== 'saved' || saved.includes(item.id)) &&
+          (view !== 'recent' || recent.includes(item.id)) && inCategory && (!q || normalize(fields.join(" ")).includes(q));
       });
+      if(view==='recent') items.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));
+      if(view==='latest') items.sort((a,b)=>b.date.localeCompare(a.date));
+      window.visibleBooks=items;
       materialGrid.innerHTML = items.map(item => {
         const page = safeLink(item.page);
         const pdf = safeLink(item.pdf);
         const collection = safeLink(item.collection?.pdf);
-        const symbols = { 幾何: "△", 代數: "x²", 函數: "ƒ(x)", 計數: "n!", 數論: "≡", 綜合: "∑", 機率: "P(A)" };
+        const n=covers.indexOf(item.id);
+        const favorite=saved.includes(item.id);
+        const sheet=n<0 ? '' : 'style="background-image:url(covers.webp);background-position:'+n%6*20+'% '+Math.floor(n/6)*25+'%"';
         const tags = (item.tags || []).map(tag => `<span class="resource-tag">${esc(tag)}</span>`).join("");
         const read = page
           ? `<a class="resource-link primary" href="${page}">查看教材</a>`
-          : pdf ? `<a class="resource-link primary" href="${pdf}" target="_blank" rel="noopener">線上閱讀 ↗</a>` : "";
+          : pdf ? `<a class="resource-link primary" href="${pdf}" target="_blank" rel="noopener">原始 PDF ↗</a>` : "";
         return `
           <article class="resource-card" id="material-${esc(item.id)}">
-            <div class="resource-cover" data-symbol="${esc(item.symbol)}">
-              <span class="level">${esc(item.level)} · ${esc(item.topic)}</span>
-              <span class="symbol" aria-hidden="true">${esc(item.symbol || symbols[item.topic] || "∑")}</span>
+            <div class="jacket">
+              <button data-book="${esc(item.id)}" class="sheet" ${sheet} aria-label="閱讀${esc(item.title)}">${n<0?'PDF':''}</button>
+              <div><b>${esc(item.level)}</b><br>${esc(item.topic)} · ${rank(item)}</div>
+              <button data-save="${esc(item.id)}" aria-pressed="${favorite}" aria-label="收藏${esc(item.title)}">${favorite?'★':'☆'}</button>
             </div>
             <div class="resource-body">
               <div class="resource-meta">
@@ -67,7 +80,9 @@
               <h3>${esc(item.title)}</h3>
               <p>${esc(item.description)}</p>
               <div class="resource-tags">${tags}</div>
+              <a class="versions" href="https://github.com/mingyuli0630-del/mingyuli0630-del.github.io/commits/main/${pdf}" target="_blank" rel="noopener">版本紀錄 ↗</a>
               <div class="resource-actions">
+                <button class="resource-link primary" data-book="${esc(item.id)}">${recent.includes(item.id)?'繼續閱讀':'站內閱讀'}</button>
                 ${read}
                 ${pdf ? `<a class="resource-link" href="${pdf}" download>下載 PDF ↓</a>` : ""}
                 ${collection ? `<a class="resource-link" href="${collection}" download>${esc(item.collection.label)} ↓</a>` : ""}
@@ -78,12 +93,22 @@
       const count = document.getElementById("resourceCount");
       if (count) count.textContent = `顯示 ${items.length} 份，共 ${content.materials.length} 份教材`;
     };
+    function setView(value){
+      view=value;
+      document.getElementById('forget').hidden=view!=='recent';
+      document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+      render();
+    }
+    document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+    document.getElementById('forget').onclick=()=>window.clearHistory();
+    difficulty.onchange=render;
+    window.refreshLibrary=render;
     search?.addEventListener("input", render);
     filters.forEach(select => select.addEventListener("change", render));
     document.getElementById("clearMaterials").addEventListener("click", () => {
       search.value = "";
       filters.forEach(select => { select.value = ""; });
-      render();
+      difficulty.value="";setView("all");
       search.focus();
     });
     render();
@@ -115,14 +140,14 @@
         ${pdf ? `<a href="${pdf}" download>下載 PDF ↓</a>` : ""}` : "<span>文章即將公開</span>";
       return `
         <article class="science-article" id="read-${esc(item.id)}" tabindex="-1">
-          <div class="science-article-no">文章 ${esc(item.number || String(articles.indexOf(item) + 1).padStart(3, "0"))} <span>${esc(item.date)}</span></div>
+          <div class="science-article-no">文章 ${esc(item.number || String(articles.indexOf(item) + 1).padStart(3, "0"))} <span>${esc(item.date)}${item.minutes ? " · 約 "+esc(item.minutes)+" 分鐘" : ""}</span></div>
           <div>
             <p class="eyebrow">${esc(item.category)}</p>
             <h3>${esc(item.title)}</h3>
             <p>${esc(item.description)}</p>
             <div class="science-tags">${(item.tags || []).map(tag => `<span>${esc(tag)}</span>`).join("")}</div>
             ${guide}
-            <div class="science-actions">${actions}</div>
+            <div class="science-actions"><button data-article="${esc(item.id)}">站內閱讀</button><button data-cite="${esc(item.id)}">複製引用</button>${actions}</div>
             <div class="reading-links">
               <a href="#scienceContents">回到文章目錄</a>
               ${related ? `<a href="#read-${esc(related.id)}">延伸閱讀：${esc(related.title)}</a>` : ""}

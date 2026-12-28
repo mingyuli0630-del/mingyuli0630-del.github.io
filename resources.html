@@ -933,6 +933,7 @@ html,body{max-width:100%;overflow-x:hidden}
   #resourceGrid .resource-cover .symbol { font-size: 2rem; top: 18px; }
 }
 </style>
+<link rel="stylesheet" media="screen" href="study.css"><script src="study.js"></script>
 </head>
 <body class="page-resources">
 <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -940,7 +941,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="wrap nav">
 <a class="brand" href="index.html"><span class="brandmark">M</span><span><strong>李明諭</strong><small>數學 × 教育 × 教學</small></span></a>
 <div class="nav-right">
-<nav id="siteNav"><a href="index.html">首頁</a><a href="about.html">關於我</a><a class="active" href="resources.html">公開教材</a><a href="science.html">文章專區</a></nav>
+<nav id="siteNav"><a href="index.html">首頁</a><a href="about.html">關於我</a><a class="active" href="resources.html">公開教材</a><a href="science.html">文章專區</a><a href="lab.html">數學實驗室</a></nav><button id="theme" aria-label="切換顯示模式" title="切換顯示模式">◐</button>
 <a class="nav-cta" href="courses.html">課程與收費 <span class="arrow">↗</span></a>
 <button aria-controls="siteNav" aria-expanded="false" aria-label="開啟選單" class="menu-toggle" type="button">☰</button>
 </div>
@@ -950,11 +951,14 @@ html,body{max-width:100%;overflow-x:hidden}
 <section class="border-top" id="resources">
 <div class="wrap">
 <div class="heading">
-<p class="eyebrow">PUBLIC RESOURCES</p>
-<h2>公開教材</h2>
-<p>依年級、主題或教材類型找講義、學習單和自編試卷。可直接閱讀，也能下載 PDF 列印。</p>
+<p class="eyebrow">MATH LIBRARY</p>
+<h2>公開教材圖書館</h2>
+<p>依年級或單元找教材，從上次讀到的那一頁繼續。收藏與閱讀紀錄只存於這台裝置的瀏覽器。</p>
 </div>
-<p style="margin:8px 0 28px"><a href="science.html" style="color:var(--sage);font-weight:700;text-decoration:underline;text-underline-offset:5px">閱讀數學科普與教育文章 →</a></p><div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
+<details id="map"><summary>數學學習地圖 <span>選擇主題，循序練習</span></summary><div id="routes"></div></details>
+<div class="shelf"><button data-view="all" aria-pressed="true">全部教材</button><button data-view="saved">我的收藏</button><button data-view="recent">最近閱讀</button><button data-view="latest">最近更新</button></div>
+<div id="batch"><label>建議程度 <select id="difficulty"><option value="">全部程度</option><option>基礎</option><option>進階</option><option>資優</option></select></label><button id="pack">打包目前結果 ↓</button><button id="forget" hidden>清除閱讀紀錄</button><span role="status" id="notice"></span></div>
+<div class="catalog-search"><label for="resourceSearch">搜尋公開教材</label><input id="resourceSearch" type="search" placeholder="輸入主題、年級或關鍵字" autocomplete="off"></div><fieldset class="material-filters"><legend>篩選教材</legend>
 <label>適用年級<select data-field="level"><option value="">全部年級</option></select></label>
 <label>數學主題<select data-field="topic"><option value="">全部主題</option></select></label>
 <label>教材類型<select data-field="type"><option value="">全部類型</option></select></label>
@@ -964,7 +968,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 李明諭 · Personal Teaching Portfolio</span><span>Mathematics · Education · Teaching</span></div></footer>
+<footer><div class="wrap"><a href="courses.html#contact">聯絡我 ↗</a><span>© 李明諭 · Personal Teaching Portfolio</span><span>Mathematics · Education · Teaching</span></div></footer>
 <!-- Resume Builder -->
 <div aria-hidden="true" class="resource-modal" id="resourceModal">
 <div class="resource-modal-card">
@@ -1111,7 +1115,7 @@ document.getElementById("resumeLayer")?.addEventListener("click",e=>{
 });
 
 (()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('siteNav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}));})();
-</script><script src="content.js?v=20261227a"></script>
-<script src="catalog.js?v=20261219a"></script>
+</script><script src="content.js?v=20261227b"></script>
+<script src="catalog.js?v=study1"></script>
 </body>
 </html>
